@@ -54,7 +54,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:5
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:none;color:var(--hi);box-shadow:inset 0 0 0 1px #e2583e99}
 .hero-tags{position:absolute;left:0;right:0;bottom:84px;z-index:5;display:flex;justify-content:space-between;padding:0 22px;font-size:11px;color:#cfc6b8b0;letter-spacing:.06em}
-.hero-big.bot{position:absolute;left:0;right:0;bottom:-.14em;z-index:6;font-size:clamp(80px,15vw,170px);color:#e2583ed9;mix-blend-mode:normal;text-shadow:0 4px 30px #0008}
+.hero-big.bot{position:absolute;left:0;right:0;bottom:-.14em;z-index:1;font-size:clamp(80px,15vw,170px);color:#e2583ed9;mix-blend-mode:normal;text-shadow:0 4px 30px #0008}
 
 /* aurora sky */
 .sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#05080a,#0a1412 55%,#10201a)}
@@ -96,6 +96,27 @@ section{position:relative;padding:110px 0 40px}
 .duo.noimg img{display:none}
 
 /* kingdom */
+.mapbox{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 20px 50px -25px #000;background:#1d201e}
+.mapbox img{display:block;width:100%;height:auto;min-height:220px}
+.pin{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border:0;border-radius:50%;background:var(--r);color:#151413;font:700 13px/26px serif;cursor:pointer;box-shadow:0 0 0 3px #151413aa,0 2px 8px #000;transition:transform .2s}
+.pin:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--r);animation:pp 2s ease-out infinite;opacity:0}
+.pin:hover,.pin.on{transform:scale(1.18);background:#f4efe6}
+.pin.foe{background:#2a2a35;color:var(--pink);box-shadow:0 0 0 3px #efa98e88,0 2px 8px #000}
+.pin.foe:before{border-color:var(--pink)}
+@keyframes pp{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+.pop{position:absolute;z-index:5;width:min(320px,86%);padding:18px 20px 16px;background:#1b1a19f2;border:1px solid var(--r);box-shadow:0 0 18px #e2583e55,0 14px 30px #000;backdrop-filter:blur(4px)}
+.pop[hidden]{display:none}
+.pop-x{position:absolute;right:8px;top:4px;border:0;background:none;color:var(--m);font-size:22px;cursor:pointer}
+.pop .pr{font:400 30px/1 serif;color:var(--r)}
+.pop h4{font:700 19px var(--se);color:var(--hi);margin:6px 0 2px}
+.pop .pl{font-size:11.5px;color:var(--r);margin-bottom:8px}
+.pop p{font-size:13px;color:#d4cdc1;line-height:1.65}
+.pop .pd{margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);font-size:12px;color:var(--m)}
+.maphint{text-align:center;font-size:12px;color:var(--m);margin:12px 0 40px}
+.kprose{columns:2;column-gap:56px}
+.kprose>span,.kprose>h2,.kprose>p{column-span:all}
+.kprose h3{break-after:avoid}
+.kprose ul{break-inside:avoid}
 .kingdom{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .map{aspect-ratio:4/5;border-radius:4px}
 .map.duo img{mix-blend-mode:luminosity;filter:sepia(.3) contrast(1.05)}
@@ -243,7 +264,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
 
-@media (max-width:900px){
+@media (max-width:900px){.kprose{columns:1}.pin{width:22px;height:22px;margin:-11px 0 0 -11px;line-height:22px;font-size:11px}
   .menu{display:none;position:absolute;top:58px;right:0;left:0;flex-direction:column;gap:0;background:#1b1a19f5;border-bottom:1px solid var(--ln)}
   .menu.open{display:flex}
   .menu a{padding:12px 24px;border-top:1px solid var(--ln)}
@@ -262,6 +283,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
   .hero-tags{display:none}
   .skoll .pic{min-height:300px}
 }
+@media (max-width:600px){.mapbox{overflow:visible}.pop{position:relative;width:auto;margin-top:10px}}
 @media (max-width:560px){
   .dragons,.people,.chars,.sub{grid-template-columns:1fr}
   .elems{grid-template-columns:1fr 1fr}
@@ -282,15 +304,18 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:70px;padding-top:24px;border-top:1px solid var(--ln)}
 .pn{font:700 15px var(--se);color:var(--m);transition:color .2s}.pn:hover{color:var(--r)}
 .pn.r{margin-left:auto}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.tile{position:relative;display:block;aspect-ratio:1/1.08;border:1.5px solid var(--r);background:#151413;overflow:hidden}
-.tbg{position:absolute;inset:0;opacity:.32;filter:grayscale(.35) blur(1.5px);transform:scale(1.04);transition:opacity .4s,filter .4s,transform .6s}
+.hero-cats{position:relative;z-index:2;width:min(1000px,92%);margin:-6vw auto 0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tile{display:block;filter:drop-shadow(0 0 7px #e2583e8c) drop-shadow(0 0 2px #e2583e66);transition:filter .3s,transform .3s}
+.tile:hover{filter:drop-shadow(0 0 14px #e2583ecc) drop-shadow(0 0 3px #e2583e);transform:translateY(-3px)}
+.tin{position:relative;aspect-ratio:1/1.08;background:#151413;overflow:hidden;-webkit-mask:radial-gradient(18px at 0 0,#0000 97%,#000) 0 0/51% 51% no-repeat,radial-gradient(18px at 100% 0,#0000 97%,#000) 100% 0/51% 51% no-repeat,radial-gradient(18px at 0 100%,#0000 97%,#000) 0 100%/51% 51% no-repeat,radial-gradient(18px at 100% 100%,#0000 97%,#000) 100% 100%/51% 51% no-repeat;mask:radial-gradient(18px at 0 0,#0000 97%,#000) 0 0/51% 51% no-repeat,radial-gradient(18px at 100% 0,#0000 97%,#000) 100% 0/51% 51% no-repeat,radial-gradient(18px at 0 100%,#0000 97%,#000) 0 100%/51% 51% no-repeat,radial-gradient(18px at 100% 100%,#0000 97%,#000) 100% 100%/51% 51% no-repeat}
+.tbg{position:absolute;inset:0;opacity:.4;filter:grayscale(.3) blur(1.5px);transform:scale(1.04);transition:opacity .4s,filter .4s,transform .6s}
 .tbg svg,.tbg img{display:block;width:100%;height:100%;object-fit:cover}
 .tbg img{position:absolute;inset:0}
-.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(#15141300 30%,#151413d9);pointer-events:none}
-.tile:hover .tbg{opacity:.55;filter:grayscale(0) blur(0);transform:scale(1.08)}
+.tin:after{content:"";position:absolute;inset:0;background:linear-gradient(#15141300 30%,#151413e0);pointer-events:none}
+.tile:hover .tbg{opacity:.6;filter:grayscale(0) blur(0);transform:scale(1.08)}
 .tcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 14px 18px;text-align:center}
-.tile .te{display:block;font-family:var(--bl);font-size:clamp(26px,2.6vw,36px);line-height:1;color:var(--r)}
+.tile .te{display:block;font-family:var(--bl);font-size:clamp(24px,2.5vw,34px);line-height:1;color:var(--r)}
 .tile b{display:block;font:700 18px var(--se);color:var(--hi);margin-top:6px}
 .tile p{font-size:12px;color:#c6bfb3;line-height:1.5;margin-top:3px}
 .menu a.on{color:var(--r)}
@@ -346,6 +371,16 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 .grp i{flex:1;height:1px;background:var(--ln)}
 @media (max-width:900px){.feat{grid-template-columns:1fr}.feat-pic{height:340px;order:-1}.feat-info{padding:22px}.strips{grid-template-columns:repeat(4,1fr);height:auto}.sp{height:150px}}
 @media (max-width:560px){.strips{grid-template-columns:repeat(3,1fr)}.sp{height:130px}.burst{width:100px;left:-24px}}
+
+/* color portraits */
+.feat-pic .duo{background:#151413}
+.feat-pic .duo img{filter:none;mix-blend-mode:normal}
+.sp .duo img{filter:none;mix-blend-mode:normal}
+.sp.on .duo{background:var(--r)}
+.sp.on .duo img{filter:grayscale(1) contrast(1.2) brightness(.95);mix-blend-mode:multiply}
+.skoll .pic.duo{background:#141312}
+.skoll .pic img{filter:none!important;mix-blend-mode:normal}
+.skoll .pic.duo:after{background:linear-gradient(90deg,#14131200 60%,#141312)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -370,81 +405,81 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 <div class="view" data-view="home">
 <header class="hero">
   <div class="hero-big top">Drageholm</div>
-  <div class="hero-frame">
-    <div class="hero-sky"><img class="hero-map" src="https://i.imgur.com/llxt6Os.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/지도.png" alt="노르드리케 지도"></div>
-  </div>
-  <div class="hero-big bot" style="position:relative;margin-top:-.55em">Nordrike</div>
-</header>
-<section class="cats" style="padding-top:60px">
-  <div class="wrap">
-    <div class="tiles">
-      <a class="tile rv" href="#world"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.6)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(160 34) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(120 52) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+  <div class="hero-cats">
+<div class="tiles">
+      <a class="tile" href="#world"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.6)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(160 34) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(120 52) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
 <path d="M14 128L52 70L74 98L102 56L132 96L150 78L186 128Z" fill="#7a1f1a"/>
 <path d="M52 70L44 82L52 78L58 86ZM102 56L92 72L102 66L110 76ZM150 78L144 88L152 84Z" fill="#f0e2c6"/>
 <rect x="14" y="128" width="172" height="58" fill="#2f4a44"/>
 <path d="M28 140h30M80 146h44M140 138h30M40 170h34M110 176h40" stroke="#f0e2c6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
 <path d="M66 162Q100 178 134 162L128 154H72Z" fill="#2a1d18"/><path d="M134 162Q142 150 136 142" stroke="#2a1d18" stroke-width="4" fill="none"/><path d="M66 162Q58 150 64 142" stroke="#2a1d18" stroke-width="4" fill="none"/>
 <path d="M100 112V154" stroke="#2a1d18" stroke-width="3"/><path d="M84 116H116L112 146H88Z" fill="#e2583e"/><path d="M92 116V146M100 116V146M108 116V146" stroke="#7a1f1a" stroke-width="2.5"/>
-<circle cx="74" cy="158" r="3" fill="#c99a3a"/><circle cx="86" cy="160" r="3" fill="#c99a3a"/><circle cx="114" cy="160" r="3" fill="#c99a3a"/><circle cx="126" cy="158" r="3" fill="#c99a3a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/WaM5ghh.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">World</span><b>세계</b><p>왕국과 첫 맹세, 여섯 속성과 서식지</p></div></a>
-      <a class="tile rv" href="#dragons"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(34 36) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 150) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(150 40) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(48 160) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<circle cx="74" cy="158" r="3" fill="#c99a3a"/><circle cx="86" cy="160" r="3" fill="#c99a3a"/><circle cx="114" cy="160" r="3" fill="#c99a3a"/><circle cx="126" cy="158" r="3" fill="#c99a3a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/WaM5ghh.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">World</span><b>세계</b><p>왕국과 첫 맹세, 여섯 속성과 서식지</p></div></div></a>
+      <a class="tile" href="#dragons"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(34 36) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 150) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(150 40) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(48 160) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
 <path d="M58 160C30 140 40 104 74 104S126 112 132 86 104 46 80 58" fill="none" stroke="#7a1f1a" stroke-width="20" stroke-linecap="round"/>
 <path d="M58 160C30 140 40 104 74 104S126 112 132 86 104 46 80 58" fill="none" stroke="#e2583e" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 5"/>
 <path d="M58 160C70 170 92 172 110 166" fill="none" stroke="#7a1f1a" stroke-width="12" stroke-linecap="round"/><path d="M110 166L128 158L120 172Z" fill="#7a1f1a"/>
 <path d="M80 58L60 50L66 62L52 66L72 72Z" fill="#7a1f1a"/><path d="M66 50L56 34M72 52L70 36" stroke="#2a1d18" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="60" r="2.5" fill="#f0e2c6"/>
-<path d="M100 104L120 78L126 100L146 86L140 112Z" fill="#2a1d18" opacity=".9"/><path d="M106 102L120 84M118 104L136 92" stroke="#e2583e" stroke-width="1.5"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/YF7rjUK.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Dragons</span><b>용</b><p>서약룡과 파약룡, 기룡과 일반 용, 성장 단계</p></div></a>
-      <a class="tile rv" href="#banners"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(160 40) scale(0.55)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(40 150) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M100 104L120 78L126 100L146 86L140 112Z" fill="#2a1d18" opacity=".9"/><path d="M106 102L120 84M118 104L136 92" stroke="#e2583e" stroke-width="1.5"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/YF7rjUK.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Dragons</span><b>용</b><p>서약룡과 파약룡, 기룡과 일반 용, 성장 단계</p></div></div></a>
+      <a class="tile" href="#banners"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(160 40) scale(0.55)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(40 150) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
 <path d="M64 30V184" stroke="#2a1d18" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="26" r="6" fill="#c99a3a"/>
 <path d="M67 36H160L140 66L160 96H67Z" fill="#e2583e"/><path d="M67 36H160L140 66L160 96H67" fill="none" stroke="#7a1f1a" stroke-width="3"/>
 <path d="M98 46V86M98 46L114 56L98 66L114 76L98 86" stroke="#f0e2c6" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<circle cx="96" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛞ</text><circle cx="126" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛁ</text><circle cx="156" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛚ</text><circle cx="96" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚲ</text><circle cx="126" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚦ</text><circle cx="156" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛒ</text><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/R56a55a.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Banners</span><b>기룡</b><p>속성마다 하나뿐인 여섯 용</p></div></a>
-      <a class="tile rv" href="#foe"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#24263c"/><circle cx="146" cy="56" r="24" fill="#f0e2c6"/><circle cx="154" cy="50" r="22" fill="#24263c"/>
+<circle cx="96" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛞ</text><circle cx="126" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛁ</text><circle cx="156" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛚ</text><circle cx="96" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚲ</text><circle cx="126" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚦ</text><circle cx="156" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛒ</text><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/R56a55a.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Banners</span><b>기룡</b><p>속성마다 하나뿐인 여섯 용</p></div></div></a>
+      <a class="tile" href="#foe"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#24263c"/><circle cx="146" cy="56" r="24" fill="#f0e2c6"/><circle cx="154" cy="50" r="22" fill="#24263c"/>
 <path transform="translate(40 40) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(70 26) scale(0.3)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(170 110) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/>
 <path d="M14 14H186V30L176 44L168 30L158 50L148 30L138 40L128 30L116 52L104 30L94 42L84 30L72 48L62 30L52 40L42 30L30 46L22 30L14 38Z" fill="#f0e2c6" opacity=".85"/>
 <path d="M30 186L46 128L38 110L62 116L76 92L84 112L104 104L116 120L156 126L172 140L150 146L162 160L130 154L110 186Z" fill="#111015"/>
 <path d="M62 116L56 96L70 106M84 112L86 90L96 106M104 104L112 86L114 112" fill="#111015" stroke="#111015" stroke-width="3" stroke-linejoin="round"/>
 <path d="M130 136L144 138" stroke="#cfe7ef" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="137" r="5" fill="none" stroke="#cfe7ef" stroke-width="1" opacity=".5"/>
-<path d="M150 146L156 152M140 148L144 156M130 150L132 158" stroke="#f0e2c6" stroke-width="2"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/OFvNRZS.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">The Foe</span><b>파약룡</b><p>아스케비다의 우두머리, 스쾰</p></div></a>
-      <a class="tile rv" href="#order"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(164 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(100 24) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M150 146L156 152M140 148L144 156M130 150L132 158" stroke="#f0e2c6" stroke-width="2"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/OFvNRZS.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">The Foe</span><b>파약룡</b><p>아스케비다의 우두머리, 스쾰</p></div></div></a>
+      <a class="tile" href="#order"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(164 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(100 24) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
 <path d="M46 170L154 50M154 170L46 50" stroke="#2a1d18" stroke-width="6" stroke-linecap="round"/><path d="M40 176L52 164M160 176L148 164" stroke="#c99a3a" stroke-width="10" stroke-linecap="round"/><path d="M42 160L60 178M158 160L140 178" stroke="#c99a3a" stroke-width="5" stroke-linecap="round"/>
 <path d="M100 50L144 64V104C144 136 124 156 100 168C76 156 56 136 56 104V64Z" fill="#e2583e" stroke="#7a1f1a" stroke-width="4"/>
 <path d="M100 66L144 64V104C144 136 124 156 100 168Z" fill="#7a1f1a" opacity=".25"/>
-<path transform="translate(100 106) scale(2.0)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/5nwDVSS.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">The Order</span><b>기사단</b><p>맹약, 계급, 일곱 편대</p></div></a>
-      <a class="tile rv" href="#people"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 44) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 52) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/>
+<path transform="translate(100 106) scale(2.0)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/5nwDVSS.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">The Order</span><b>기사단</b><p>맹약, 계급, 일곱 편대</p></div></div></a>
+      <a class="tile" href="#people"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 44) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 52) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/>
 <path d="M64 74L72 40L88 62L100 32L112 62L128 40L136 74Z" fill="#c99a3a" stroke="#2a1d18" stroke-width="2.5" stroke-linejoin="round"/><rect x="62" y="74" width="76" height="12" fill="#c99a3a" stroke="#2a1d18" stroke-width="2.5"/>
 <circle cx="80" cy="80" r="3" fill="#e2583e"/><circle cx="100" cy="80" r="3" fill="#2f4a44"/><circle cx="120" cy="80" r="3" fill="#e2583e"/>
 <ellipse cx="100" cy="150" rx="46" ry="26" fill="#7a1f1a"/><path d="M60 156C50 170 70 180 90 172" fill="none" stroke="#7a1f1a" stroke-width="10" stroke-linecap="round"/>
 <circle cx="132" cy="132" r="17" fill="#7a1f1a"/><path d="M126 118L122 104M138 118L142 104" stroke="#2a1d18" stroke-width="3" stroke-linecap="round"/>
 <path d="M128 132q4-4 8 0" stroke="#f0e2c6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M120 140q12 6 22 0" stroke="#2a1d18" stroke-width="2" fill="none"/>
-<path d="M76 140L90 124L96 142Z" fill="#e2583e"/><path d="M82 150q18 8 36 0" stroke="#e2583e" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/OyCeTrr.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Folk</span><b>인물</b><p>왕과 단장, 기사들, 그리고 용사의 막내</p></div></a>
-      <a class="tile rv" href="#year"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><circle cx="100" cy="100" r="62" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="3"/>
+<path d="M76 140L90 124L96 142Z" fill="#e2583e"/><path d="M82 150q18 8 36 0" stroke="#e2583e" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/OyCeTrr.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Folk</span><b>인물</b><p>왕과 단장, 기사들, 그리고 용사의 막내</p></div></div></a>
+      <a class="tile" href="#year"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><circle cx="100" cy="100" r="62" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="3"/>
 <path d="M100 38A62 62 0 0 1 100 162Z" fill="#24263c"/>
 <circle cx="74" cy="100" r="20" fill="#e2583e"/><path d="M74 100L67.9 133.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L55.7 128.6" stroke="#e2583e" stroke-width="3"/><path d="M74 100L46.2 119.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L40.8 107.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L40.5 94.3" stroke="#e2583e" stroke-width="3"/><path d="M74 100L45.2 82.0" stroke="#e2583e" stroke-width="3"/><path d="M74 100L54.2 72.4" stroke="#e2583e" stroke-width="3"/><path d="M74 100L66.2 66.9" stroke="#e2583e" stroke-width="3"/><path d="M74 100L79.3 66.4" stroke="#e2583e" stroke-width="3"/>
 <circle cx="74" cy="100" r="13" fill="#c99a3a"/>
 <circle cx="126" cy="100" r="20" fill="#f0e2c6"/><circle cx="134" cy="94" r="18" fill="#24263c"/>
 <path transform="translate(116 64) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(142 134) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(150 74) scale(0.25)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/>
 <circle cx="100" cy="100" r="62" fill="none" stroke="#7a1f1a" stroke-width="3" stroke-dasharray="2 8"/>
-<path transform="translate(30 30) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 170) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 30) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(30 170) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/jYeLIR4.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Almanac</span><b>1년</b><p>극야에서 백야까지, 노르드리케의 연중행사</p></div></a>
-      <a class="tile rv" href="#characters"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(162 46) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path transform="translate(30 30) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 170) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 30) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(30 170) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/jYeLIR4.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Almanac</span><b>1년</b><p>극야에서 백야까지, 노르드리케의 연중행사</p></div></div></a>
+      <a class="tile" href="#characters"><div class="tin"><div class="tbg"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(162 46) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
 <rect x="38" y="70" width="124" height="88" fill="#e2583e" stroke="#7a1f1a" stroke-width="3"/>
 <path d="M52 60H148V128H52Z" fill="#f0e2c6" stroke="#7a1f1a" stroke-width="2"/><path d="M62 76H138M62 88H130M62 100H120" stroke="#7a1f1a" stroke-width="2" opacity=".6"/>
 <path d="M38 70L100 120L162 70V158H38Z" fill="#e2583e" stroke="#7a1f1a" stroke-width="3" stroke-linejoin="round"/>
 <path d="M38 158L88 112M162 158L112 112" stroke="#7a1f1a" stroke-width="2"/>
 <circle cx="100" cy="122" r="16" fill="#7a1f1a"/><circle cx="100" cy="122" r="11" fill="none" stroke="#e2583e" stroke-width="1.5"/><path d="M95 116V128M95 116L104 121L95 126" stroke="#f0e2c6" stroke-width="2" fill="none"/>
-<path transform="translate(100 176) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/zeYUAA3.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Meet them</span><b>캐릭터</b><p>유니챗에서 만날 수 있는 용들과 페르소나 안내</p></div></a>
+<path transform="translate(100 176) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg><img src="https://i.imgur.com/zeYUAA3.png" alt="" referrerpolicy="no-referrer" onerror="this.remove()"></div><div class="tcap"><span class="te">Meet them</span><b>캐릭터</b><p>유니챗에서 만날 수 있는 용들과 페르소나 안내</p></div></div></a>
     </div>
   </div>
-</section>
+  <div class="hero-big bot" style="position:relative;margin-top:.02em">Nordrike</div>
+</header>
+
 </div>
 
 <div class="view" data-view="world">
 <div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">World</div><h1>세계</h1><p>왕국과 첫 맹세, 여섯 속성과 서식지</p></div>
 <section>
   <div class="wrap">
-    <div class="kingdom">
-      <div class="map duo arch rv"><img src="https://i.imgur.com/llxt6Os.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/지도.png" alt="노르드리케 지도" loading="lazy"></div>
-      <div class="prose rv">
+    <div class="mapbox rv">
+      <img src="https://i.imgur.com/2PT2OPx.png" alt="노르드리케 지도" referrerpolicy="no-referrer">
+      <div class="pins"></div>
+      <div class="pop" hidden><button class="pop-x" aria-label="닫기">×</button><div class="pop-in"></div></div>
+    </div>
+    <p class="maphint">지도의 점을 누르면 그곳에 사는 용과 서식지가 나와요.</p>
+    <div class="prose kprose rv">
         <span class="bl" style="font-size:20px;color:var(--hi)">The Northern Kingdom</span>
-        <h2 class="se" style="font-size:30px;color:var(--r);line-height:1.35;margin:4px 0 20px">북쪽의 왕국</h2>
+        <h2 class="se" style="font-size:30px;color:var(--r);line-height:1.35;margin:4px 0 14px">북쪽의 왕국</h2>
         <p>롱십과 목조 장원, 룬석이 있는 중세 북유럽 왕국. 겨울은 길고 어둡고, 여름밤은 하얗다.</p>
         <h3>수도 드라게홀름</h3>
         <ul>
@@ -460,7 +495,6 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
           <li>동쪽 산맥 <b>드라게뤼겐</b> 너머, 잿빛 황야 <b>아스케비다</b>에 파약룡이 산다.</li>
           <li>해가 뜨지 않는 극야에 습격이 가장 잦다.</li>
         </ul>
-      </div>
     </div>
   </div>
 </section>
@@ -613,7 +647,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
   <div class="wrap">
     <div class="sec-head rv">
       <span class="kick">Folk of Drageholm</span>
-      <h2>인간과… 아기.</h2>
+      <h2>인간.</h2>
     </div>
     <div class="roster" data-roster="folk"></div>
   </div>
@@ -665,19 +699,19 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
     </div>
     <div class="chars">
       <a class="ch rv" href="https://www.univers.chat/character/72421d6b-8ade-4f32-b47b-5652101c225d" target="_blank" rel="noopener">
-        <div class="pic duo"><img src="https://i.imgur.com/o6Oka4C.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/아스크.png" alt="아스크" loading="lazy"></div>
+        <div class="pic duo"><img src="https://i.imgur.com/Nb2Skww.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/아스크.png" alt="아스크" loading="lazy"></div>
         <div class="body"><span class="en">Askr</span><h4>아스크</h4><div class="one">다시는 기사를 고르지 않겠다고 한 대지의 용</div>
           <p>용사의 주인. 다정하고, 잔소리마다 농담을 붙이고, 걱정은 끝까지 걱정이라고 부르지 않는다. 밤 숲에 혼자 들어가면 사람이 달라진다.</p>
           <span class="go">대화하러 가기</span></div></a>
       <a class="ch rv" href="https://www.univers.chat/character/e070794a-39b0-4b0f-a72e-0fc03321ee95" target="_blank" rel="noopener">
-        <div class="pic duo"><img src="https://i.imgur.com/Q7LWVoH.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/아이기르.png" alt="아이기르" loading="lazy"></div>
+        <div class="pic duo"><img src="https://i.imgur.com/A57DNIo.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/아이기르.png" alt="아이기르" loading="lazy"></div>
         <div class="body"><span class="en">Ægir</span><h4>아이기르</h4><div class="one">기사들의 이름을 선수상에 새긴 바다의 용</div>
           <p>항구의 늙은 뱃사람. 무표정으로 터무니없는 말을 하고, 뭐든 내기를 걸고, 애쓰는 사람을 구경하다 한 박자 늦게 손을 내민다.</p>
           <span class="go">대화하러 가기</span></div></a>
       <div class="ch soon rv">
-        <div class="pic duo"><img src="https://i.imgur.com/SbY2diw.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/트루마-1.png" alt="트루마" loading="lazy"></div>
-        <div class="body"><span class="en">Þruma</span><h4>트루마</h4><div class="one">웃으면서 싸우는 폭풍의 용</div>
-          <p>준비 중이에요.</p>
+        <div class="pic duo"><img src="https://i.imgur.com/EhfP0C3.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/트루마-1.png" alt="트루마" loading="lazy"></div>
+        <div class="body"><span class="en">Þruma</span><h4>트루마</h4><div class="one">파약룡의 악몽, 전쟁광 폭풍의 용</div>
+          <p>준비 중.</p>
           <span class="go">Coming soon</span></div></div>
     </div>
   </div>
@@ -715,7 +749,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 
 <footer>
   <div class="bl">Nordrike</div>
-  <p>노르드리케 · 용과 맹세의 북쪽 왕국 · by 새벽이</p>
+  <p>노르드리케 · 용과 맹세의 북쪽 왕국</p>
 </footer>
 
 <script>
@@ -734,13 +768,13 @@ banners:[{grp:'The Banner Dragons'},
 folk:[{grp:'The Crown & the Order'},
  {en:'Einar II',ko:'에이나르 2세',img:'https://i.imgur.com/qIc7V4y.png',alt:'img_7542.png',tags:['국왕','스발린의 기사'],age:'54세',role:'하콘 가문의 23대 왕',d:'왕관보다 늑대털 망토를 좋아한다. 새벽마다 몰래 혼자 낚시를 나가고, 호위들은 모르는 척 따라간다. 스발린과 매일 저녁 보드게임을 두고 매번 진다.'},
  {en:'Torbjørn',ko:'토르비에른 할보르손',img:'https://i.imgur.com/0RP6O39.png',alt:'img_7544.png',tags:['용기사단장','흐림팍시의 기사'],age:'49세',role:'양치기의 아들',d:'크비트브레엔 기슭 양치기의 아들이라 귀족들이 뒤에서 수군댄다. 목소리가 크고 호탕하며, 종자들 이름을 전부 외운다. 트루마에게 팔씨름도 술 시합도 진다.',q:'밥 먹었나? 안 먹었으면 줄 서! 단장도 서는 줄이다!'},
- {en:'Margrete',ko:'마르그레테 올스다테르',tags:['베가 편대 익장','바다룡 타레의 기사'],age:'58세',role:'항구 관리인의 딸',d:'회색 땋은 머리, 타르 묻은 손, 뱃고동 같은 목소리. 어부들과 흥정하고 귀족은 믿지 않는다. 아이기르의 오랜 동료이고, 타레와는 노부부처럼 투닥거린다.',q:'배가 먼저고 사람 체면은 그다음이네.'},
- {en:'Harald',ko:'하랄 브렌네',tags:['알데바란 편대 익장','글로드의 기사'],age:'40세',role:'대장장이 출신',d:'화상 흉터가 있는 팔뚝에 민머리, 덩치 큰 순둥이. 글로드가 시키는 대로 다 한다.',q:'용님이 드시라면 드세요. 저도 그렇게 살아요.'},
- {en:'Ingrid',ko:'잉그리드 스톰스다테르',tags:['오리온 편대 익장','트루마의 기사'],age:'27세',role:'전대 폭풍 기룡 기사의 딸',d:'트루마 손에 자랐고, 지금은 웬수 같은 아빠처럼 그를 챙긴다. 자기 용만큼 무모하다. 끝이 그을린 짧은 머리, 손가락 두 개가 없다.',q:'계획? 떨어지면서 짜면 돼.'},
- {en:'Sigrun',ko:'시그룬 에이릭스도티르',tags:['카펠라 편대 익장','폭풍룡 뵈르의 기사'],age:'31세',role:'정찰과 전령',d:'조용하고 눈이 밝다. 피오르 지형을 전부 머릿속에 그려 둔다. 뵈르는 기사단에서 가장 빨리 나는 용이자 가장 소문을 잘 퍼뜨리는 용이다.'},
- {en:'Arne',ko:'아르네 솔베르그',tags:['플레이아데스 편대','서리룡 스뇌의 기사'],age:'19세',role:'가장 최근에 선택받은 기사',d:'지난여름 어린 서리룡 스뇌에게 선택받았다. 둘이 아직 남매처럼 싸운다. 덜렁대지만 성실하고, 토르비에른을 우러러본다.'},
+ {en:'Margrete',img:'https://i.imgur.com/8g45Y5y.png',alt:'',ko:'마르그레테 올스다테르',tags:['베가 편대 익장','바다룡 타레의 기사'],age:'58세',role:'항구 관리인의 딸',d:'회색 땋은 머리, 타르 묻은 손, 뱃고동 같은 목소리. 어부들과 흥정하고 귀족은 믿지 않는다. 아이기르의 오랜 동료이고, 타레와는 노부부처럼 투닥거린다.',q:'배가 먼저고 사람 체면은 그다음이네.'},
+ {en:'Harald',img:'https://i.imgur.com/HH79HFO.png',alt:'',ko:'하랄 브렌네',tags:['알데바란 편대 익장','글로드의 기사'],age:'40세',role:'대장장이 출신',d:'화상 흉터가 있는 팔뚝에 민머리, 덩치 큰 순둥이. 글로드가 시키는 대로 다 한다.',q:'용님이 드시라면 드세요. 저도 그렇게 살아요.'},
+ {en:'Ingrid',img:'https://i.imgur.com/18OWL7T.png',alt:'',ko:'잉그리드 스톰스다테르',tags:['오리온 편대 익장','트루마의 기사'],age:'27세',role:'전대 폭풍 기룡 기사의 딸',d:'트루마 손에 자랐고, 지금은 웬수 같은 아빠처럼 그를 챙긴다. 자기 용만큼 무모하다. 끝이 그을린 짧은 머리, 손가락 두 개가 없다.',q:'계획? 떨어지면서 짜면 돼.'},
+ {en:'Sigrun',img:'https://i.imgur.com/gSj9DZB.png',alt:'',ko:'시그룬 에이릭스도티르',tags:['카펠라 편대 익장','폭풍룡 뵈르의 기사'],age:'31세',role:'정찰과 전령',d:'조용하고 눈이 밝다. 피오르 지형을 전부 머릿속에 그려 둔다. 뵈르는 기사단에서 가장 빨리 나는 용이자 가장 소문을 잘 퍼뜨리는 용이다.'},
+ {en:'Arne',img:'https://i.imgur.com/qv27k02.png',alt:'',ko:'아르네 솔베르그',tags:['플레이아데스 편대','서리룡 스뇌의 기사'],age:'19세',role:'가장 최근에 선택받은 기사',d:'지난여름 어린 서리룡 스뇌에게 선택받았다. 둘이 아직 남매처럼 싸운다. 덜렁대지만 성실하고, 토르비에른을 우러러본다.'},
  {grp:'Harbor & Hall'},
- {en:'Sigri',ko:'시그리',tags:['드라게홀름 항구','그물 깁는 노파'],age:'노파',role:'부두 끝 상자의 주인',d:'아이기르를 게으름뱅이라고 부르며 바늘로 찌른다. 그와 내기를 제일 많이 했고, 진 적도 제일 많다.',q:'또 안 당기나, 이 게으름뱅이야.'},
+ {en:'Sigri',img:'https://i.imgur.com/93xrMz5.png',alt:'',ko:'시그리',tags:['드라게홀름 항구','그물 깁는 노파'],age:'노파',role:'부두 끝 상자의 주인',d:'아이기르를 게으름뱅이라고 부르며 바늘로 찌른다. 그와 내기를 제일 많이 했고, 진 적도 제일 많다.',q:'또 안 당기나, 이 게으름뱅이야.'},
  {en:'Kvist',ko:'크비스트',img:'https://i.imgur.com/z3774IG.png',alt:'크비스트.png',tags:['대지','용사의 막내'],age:'수컷 · 3세',role:'새끼 용',d:'안장 끈을 씹고, 장화를 훔쳐 약초밭에 묻고, 아스크의 맨발 위에서 잔다. 아는 말은 “아스크”, “밥”, “싫어”, “내 거”.',q:'내 거.'}]
 };
 function esc(t){return String(t||'')}
@@ -775,6 +809,32 @@ document.querySelectorAll('.roster').forEach(function(box){
 function imgFail(img){var a=img.getAttribute('data-alt');if(a&&!img.dataset.tried){img.dataset.tried=1;img.referrerPolicy='no-referrer';img.src=a}else{(img.closest('.duo')?img.closest('.duo').classList.add('noimg'):img.style.visibility='hidden')}}
 document.querySelectorAll('img[data-alt]').forEach(function(img){img.referrerPolicy='no-referrer';img.addEventListener('error',function(){imgFail(img)});if(img.complete&&img.naturalWidth===0&&img.getAttribute('src'))imgFail(img)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+
+
+var PLACES=[
+ {x:24,y:17,r:'ᛁ',n:'크비트브레엔',l:'서리 · 북쪽 빙하',t:'녹지 않는 빙하가 피오르까지 흘러내리는 북쪽 끝. 서리룡들이 얼음 동굴에 무리 지어 산다. 차분하고 정확한 용들.',d:'기룡 흐림팍시 · 서리룡 스뇌'},
+ {x:27,y:60,r:'ᚦ',n:'토르덴네세트',l:'폭풍 · 서쪽 해안 절벽',t:'번개가 끊이지 않는 서쪽 절벽. 폭풍룡들은 낭떠러지에 둥지를 틀고 비바람 속을 난다. 가만있지 못하는 용들.',d:'기룡 트루마 · 폭풍룡 뵈르'},
+ {x:19,y:82,r:'ᚲ',n:'브란뇌위아',l:'불 · 서쪽 바다의 화산섬',t:'연기를 뿜는 화산섬. 불의 용들은 용암 곁에서 알을 데운다. 따뜻하고 자존심이 센 용들.',d:'기룡 글로드'},
+ {x:48,y:70,r:'ᛚ',n:'스바르트피오르덴',l:'바다 · 검은 피오르',t:'바닥이 보이지 않는 검은 피오르. 입구의 검은 암초 곁에서 바다룡들이 잠든다. 느긋하고 능청스러운 용들.',d:'기룡 아이기르 · 바다룡 타레'},
+ {x:43,y:50,r:'ᛒ',n:'비에르케스코겐',l:'대지 · 자작나무 숲',t:'흰 자작나무가 끝없이 이어지는 숲. 대지룡들은 땅속과 뿌리 사이에 산다. 우직하고 고집이 센 용들. 밤 숲은 조심할 것.',d:'기룡 아스크 · 새끼 용 크비스트'},
+ {x:61,y:62,r:'ᛞ',n:'드라게홀름',l:'수도 · 왕궁 · 극광',t:'왕궁과 용기사단 본부, 용사, 항구가 있는 남쪽의 수도. 극광룡은 왕궁 탑에 살며 왕족만을 고른다.',d:'기룡 스발린 · 국왕 에이나르 2세'},
+ {x:80,y:36,r:'⛰',n:'드라게뤼겐',l:'동쪽 산맥',t:'왕국과 잿빛 황야를 가르는 산맥. 봉화탑과 망루가 능선을 따라 늘어서 있다. 극야가 오면 이 너머에서 파약룡이 넘어온다.',d:'봉화탑 · 성벽 · 망루',foe:0},
+ {x:93,y:30,r:'ᛁ',n:'아스케비다',l:'잿빛 황야 · 파약룡의 땅',t:'드라게뤼겐 너머, 재가 내려앉은 황야. 맹세를 깬 파약룡들이 산다. 서리의 파약룡 스쾰이 극야 습격을 이끈다.',d:'파약룡 · 스쾰',foe:1}
+];
+(function(){
+  var box=document.querySelector('.mapbox');if(!box)return;
+  var pins=box.querySelector('.pins'),pop=box.querySelector('.pop'),inn=box.querySelector('.pop-in');
+  PLACES.forEach(function(p,i){var b=document.createElement('button');b.className='pin'+(p.foe?' foe':'');b.style.left=p.x+'%';b.style.top=p.y+'%';b.textContent=p.r;b.title=p.n;
+    b.onclick=function(e){e.stopPropagation();pins.querySelectorAll('.pin').forEach(function(x){x.classList.toggle('on',x===b)});
+      inn.innerHTML='<div class="pr">'+p.r+'</div><h4>'+p.n+'</h4><div class="pl">'+p.l+'</div><p>'+p.t+'</p><div class="pd">'+p.d+'</div>';
+      pop.hidden=false;var W=box.clientWidth,H=box.clientHeight,pw=pop.offsetWidth,ph=pop.offsetHeight,px=p.x/100*W,py=p.y/100*H;
+      var L=px+20+pw>W?px-20-pw:px+20;L=Math.max(8,Math.min(W-pw-8,L));var T=Math.max(8,Math.min(H-ph-8,py-ph/2));
+      if(W<600){pop.style.left='';pop.style.top='';return}
+      pop.style.left=L+'px';pop.style.top=T+'px'};
+    pins.appendChild(b)});
+  box.querySelector('.pop-x').onclick=function(){pop.hidden=true;pins.querySelectorAll('.pin').forEach(function(x){x.classList.remove('on')})};
+  box.addEventListener('click',function(e){if(!pop.contains(e.target)){pop.hidden=true;pins.querySelectorAll('.pin').forEach(function(x){x.classList.remove('on')})}});
+})();
 
 function show(){
   var v=(location.hash||'#').slice(1)||'home';
