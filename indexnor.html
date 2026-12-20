@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nordrike · 노르드리케</title>
+<meta name="description" content="용과 맹세의 북쪽 왕국, 노르드리케 세계관 안내서">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#1b1a19;--bg2:#222120;--ink:#e7e0d4;--hi:#f4efe6;--m:#8d857a;--ln:#3a3632;
+  --r:#e2583e;--r2:#b8402b;--parch:#f0e2c6;--parch2:#e6d3ae;--wine:#7a1f1a;--pink:#efa98e;
+  --bl:'UnifrakturCook',serif;--se:'Gowun Batang',serif;--sa:Pretendard,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font:15px/1.75 var(--sa);letter-spacing:-.01em;color:var(--ink);background:var(--bg);overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.bl{font-family:var(--bl);font-weight:700}
+.se{font-family:var(--se)}
+
+/* ornaments */
+.orn{display:flex;align-items:center;gap:14px;color:var(--ln)}
+.orn i{flex:1;height:1px;background:currentColor}
+.orn svg{color:var(--m);flex:none}
+.spark{position:absolute;color:#4a4540;pointer-events:none}
+.rail{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,var(--ln) 12%,var(--ln) 88%,transparent);pointer-events:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:#1b1a19e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--bl);font-size:22px;color:var(--r)}
+.logo svg{color:var(--r)}
+.menu{display:flex;gap:22px;font-size:13px;color:var(--m)}
+.menu a{transition:color .2s}.menu a:hover{color:var(--hi)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;padding:40px 0 0;overflow:hidden}
+.hero-big{font-family:var(--bl);color:var(--r);line-height:.8;white-space:nowrap;text-align:center;letter-spacing:-.01em}
+.hero-big.top{font-size:clamp(90px,19vw,260px);color:#e2583e30;position:relative;z-index:0}
+.hero-frame{position:relative;z-index:1;width:min(860px,92%);margin:-7vw auto 0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 60px -30px #000}
+.hero-sky{position:relative;height:clamp(340px,46vw,520px)}
+.hero-copy{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px 70px}
+.hero-copy p{max-width:30em;font-size:14px;color:#efe8dc;text-shadow:0 1px 10px #000}
+.hero-copy .eyebrow{font-size:11px;letter-spacing:.24em;color:#cfe9d9;margin-bottom:10px;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 18px;border-radius:99px;background:var(--hi);color:#1b1a19;font-size:13px;font-weight:600;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:none;color:var(--hi);box-shadow:inset 0 0 0 1px #e2583e99}
+.hero-tags{position:absolute;left:0;right:0;bottom:84px;z-index:5;display:flex;justify-content:space-between;padding:0 22px;font-size:11px;color:#cfc6b8b0;letter-spacing:.06em}
+.hero-big.bot{position:absolute;left:0;right:0;bottom:-.14em;z-index:6;font-size:clamp(80px,15vw,170px);color:#e2583ed9;mix-blend-mode:normal;text-shadow:0 4px 30px #0008}
+
+/* aurora sky */
+.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#05080a,#0a1412 55%,#10201a)}
+.st{position:absolute;inset:0;background-image:radial-gradient(1px 1px at 14% 12%,#fffd 50%,#0000),radial-gradient(1px 1px at 72% 8%,#fffb 50%,#0000),radial-gradient(1px 1px at 38% 20%,#fff9 50%,#0000),radial-gradient(1px 1px at 88% 26%,#fffa 50%,#0000),radial-gradient(1px 1px at 55% 4%,#fff8 50%,#0000),radial-gradient(1.5px 1.5px at 26% 32%,#fff9 50%,#0000),radial-gradient(1px 1px at 64% 36%,#fff7 50%,#0000),radial-gradient(1px 1px at 6% 40%,#fff7 50%,#0000),radial-gradient(1px 1px at 94% 6%,#fff8 50%,#0000),radial-gradient(1px 1px at 46% 44%,#fff6 50%,#0000)}
+.gl{position:absolute;left:-20%;right:-20%;top:8%;height:64%;background:radial-gradient(48% 42% at 52% 62%,#46e08a44,#0000 72%);filter:blur(12px);animation:nrb 5s ease-in-out infinite alternate}
+.wv{position:absolute;inset:0;filter:url(#flow)}
+.blob{position:absolute;border-radius:50%;filter:blur(28px);mix-blend-mode:screen;opacity:.6}
+.blob.a{left:-25%;top:34%;width:150%;height:22%;background:radial-gradient(closest-side,#5cf59a,#0000);animation:m1 9s ease-in-out infinite alternate}
+.blob.b{left:-10%;top:20%;width:120%;height:24%;background:radial-gradient(closest-side,#2bd3b0,#0000);animation:m2 11s ease-in-out infinite alternate}
+.blob.c{left:-20%;top:4%;width:140%;height:26%;background:radial-gradient(closest-side,#9a6be066,#0000);animation:m3 13s ease-in-out infinite alternate}
+.au{position:absolute;left:-25%;right:-25%;top:-4%;height:74%;background:repeating-linear-gradient(90deg,#0000 0 14px,#a6ffc826 22px,#0000 30px),repeating-linear-gradient(90deg,#0000 0 37px,#6cf3a02e 48px,#0000 60px),linear-gradient(to top,#0000 4%,#59f39a 16%,#2fc98055 42%,#8a5cd922 72%,#0000 96%);-webkit-mask:linear-gradient(to top,#0000 2%,#000 16%,#0009 46%,#0000 92%);mask:linear-gradient(to top,#0000 2%,#000 16%,#0009 46%,#0000 92%);filter:blur(6px);transform:skewX(-9deg) rotate(-3deg);animation:nd 14s ease-in-out infinite alternate,nr 24s linear infinite;opacity:.8}
+.au.b{left:-45%;right:5%;top:6%;height:62%;transform:skewX(7deg) rotate(4deg);opacity:.45;animation-duration:23s,26s;animation-direction:alternate-reverse,reverse}
+.base{position:absolute;left:-10%;right:-10%;top:50%;height:12%;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,#b6ffd2aa,#5fe7974d 45%,#0000 72%);filter:blur(6px);transform:rotate(-5deg);animation:ns 9s ease-in-out infinite alternate;opacity:.75}
+.mt{position:absolute;left:0;bottom:0;width:100%;height:44%}
+@keyframes nd{from{translate:-6% 0}to{translate:6% 0}}
+@keyframes nr{to{background-position:300px 0,-240px 0,0 0}}
+@keyframes ns{from{transform:rotate(-6deg) translateY(-3%)}to{transform:rotate(-2deg) translateY(3%)}}
+@keyframes nrb{from{opacity:.6}to{opacity:1}}
+@keyframes m1{0%{transform:translate(-6%,0) scale(1,1)}50%{transform:translate(6%,-6%) scale(1.1,.85)}100%{transform:translate(-2%,5%) scale(.95,1.15)}}
+@keyframes m2{0%{transform:translate(5%,4%) scale(1.05,.9)}50%{transform:translate(-7%,-3%) scale(.95,1.15)}100%{transform:translate(3%,-5%) scale(1.1,1)}}
+@keyframes m3{0%{transform:translate(-4%,3%) scale(1)}50%{transform:translate(7%,0) scale(1.1,.9)}100%{transform:translate(0,-4%) scale(.95,1.1)}}
+
+/* sections */
+section{position:relative;padding:110px 0 40px}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head .kick{display:block;font-family:var(--bl);font-size:20px;color:var(--hi);margin-bottom:6px}
+.sec-head h2{font:700 clamp(24px,3.2vw,34px)/1.35 var(--se);color:var(--r);text-wrap:balance}
+.sec-head p{max-width:34em;margin:12px auto 0;font-size:14px;color:#c6bfb3}
+.big-title{font-family:var(--bl);color:var(--r);font-size:clamp(70px,14vw,180px);line-height:.85;text-align:center;white-space:nowrap;margin-bottom:-.02em;position:relative;z-index:0}
+
+/* arch */
+.arch{clip-path:polygon(0% 100%,0% 40%,.6% 34.9%,2.2% 29.9%,5% 25%,8.8% 20.3%,13.7% 15.9%,19.4% 11.8%,26% 8.1%,33.4% 4.9%,41.4% 2.2%,50% 0%,58.6% 2.2%,66.6% 4.9%,74% 8.1%,80.6% 11.8%,86.3% 15.9%,91.2% 20.3%,95% 25%,97.8% 29.9%,99.4% 34.9%,100% 40%,100% 100%)}
+
+/* duotone */
+.duo{position:relative;background:var(--r);overflow:hidden}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(.95);mix-blend-mode:multiply;transition:transform .6s ease}
+.duo:after{content:"";position:absolute;inset:0;background:linear-gradient(#25332c00 40%,#1b1a19aa);mix-blend-mode:normal;pointer-events:none}
+.duo.noimg{background:linear-gradient(160deg,#2d3a32,#1b1a19 60%,var(--r2))}
+.duo.noimg img{display:none}
+
+/* kingdom */
+.kingdom{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.map{aspect-ratio:4/5;border-radius:4px}
+.map.duo img{mix-blend-mode:luminosity;filter:sepia(.3) contrast(1.05)}
+.prose h3{font:700 20px/1.4 var(--se);color:var(--hi);margin:26px 0 8px}
+.prose h3:first-child{margin-top:0}
+.prose p,.prose li{color:#d4cdc1;font-size:14.5px}
+.prose ul{list-style:none;display:grid;gap:6px}
+.prose li{position:relative;padding-left:18px}
+.prose li:before{content:"";position:absolute;left:2px;top:.72em;width:6px;height:6px;background:var(--r);transform:rotate(45deg)}
+.prose b{color:var(--hi)}
+
+/* oath */
+.oath{text-align:center;padding:90px 24px 70px}
+.oath q{display:block;font:700 clamp(28px,4.6vw,52px)/1.35 var(--se);color:var(--hi);quotes:"“" "”"}
+.oath q:before,.oath q:after{color:var(--r)}
+.oath p{max-width:36em;margin:22px auto 0;color:#c6bfb3;font-size:14.5px}
+
+/* tree */
+.tree{display:grid;grid-template-columns:1fr 2fr;gap:18px}
+.node{position:relative;padding:22px 22px 20px;border-radius:6px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ln)}
+.node:before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;background:var(--r)}
+.node .en{font-family:var(--bl);font-size:15px;color:var(--m)}
+.node h4{font:700 22px/1.3 var(--se);color:var(--hi);margin:2px 0 8px}
+.node p{font-size:13.5px;color:#c6bfb3}
+.node.dark{background:#1a1514;box-shadow:inset 0 0 0 1px #4a2a24}
+.node.dark:before{background:#6b2a20}
+.node.dark h4{color:var(--pink)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.sub .node{background:#1d1c1b;padding:16px}
+.sub .node h4{font-size:17px}
+.names{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.names span{font-size:12px;padding:2px 10px;border-radius:99px;box-shadow:inset 0 0 0 1px #e2583e88;color:var(--r)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);margin-top:40px;border-top:1px solid var(--ln)}
+.stage{padding:18px 16px 0;border-right:1px solid var(--ln)}
+.stage:last-child{border-right:0}
+.stage small{font-size:11px;letter-spacing:.08em;color:var(--r)}
+.stage b{display:block;font:700 17px var(--se);color:var(--hi);margin:2px 0 4px}
+.stage p{font-size:13px;color:#b9b1a5}
+.notes{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.notes div{font-size:13.5px;color:#c6bfb3;padding-top:14px;border-top:1px solid var(--ln)}
+.notes b{display:block;color:var(--hi);font:700 15px var(--se);margin-bottom:4px}
+
+/* elements */
+.elems{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.el{text-align:center;padding:26px 10px 20px;border-radius:999px 999px 6px 6px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .3s,transform .3s}
+.el:hover{box-shadow:inset 0 0 0 1px var(--r);transform:translateY(-3px)}
+.el .rune{font:400 44px/1 serif;color:var(--r);margin-bottom:10px}
+.el b{display:block;font:700 18px var(--se);color:var(--hi)}
+.el small{display:block;font-size:11px;color:var(--m);margin:2px 0 10px}
+.el p{font-size:12.5px;color:#b9b1a5;line-height:1.55}
+
+/* banner dragons */
+.dragons{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.dg{display:flex;flex-direction:column}
+.dg .pic{aspect-ratio:3/4}
+.dg .pic img{transform:scale(1.02)}
+.dg:hover .pic img{transform:scale(1.07)}
+.dg .meta{display:flex;align-items:baseline;justify-content:space-between;margin-top:14px;gap:8px}
+.dg h4{font:700 21px var(--se);color:var(--hi)}
+.dg .tag{font-size:11px;color:var(--r);white-space:nowrap}
+.dg .line{font-size:12px;color:var(--m);margin:2px 0 8px}
+.dg p{font-size:13.5px;color:#c6bfb3}
+.dg .star{margin-top:10px;display:inline-flex;align-self:flex-start;font-size:11.5px;padding:2px 10px;border-radius:99px;background:#e2583e1f;color:var(--r)}
+
+/* skoll */
+.skoll{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border-radius:8px;overflow:hidden;background:#141312;box-shadow:inset 0 0 0 1px #3a2622}
+.skoll .pic{min-height:420px}
+.skoll .pic img{filter:grayscale(1) contrast(1.3) brightness(.85)}
+.skoll .txt{padding:40px 40px 36px}
+.skoll .kick{font-family:var(--bl);font-size:18px;color:var(--m)}
+.skoll h3{font:700 34px/1.2 var(--se);color:var(--pink);margin:4px 0 4px}
+.skoll .line{font-size:12.5px;color:var(--m);margin-bottom:18px}
+.skoll blockquote{font:400 16px/1.7 var(--se);color:var(--hi);border-left:2px solid var(--r);padding-left:14px;margin:0 0 18px}
+
+/* order */
+.ranks{display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:38px;font:700 15px var(--se);color:var(--hi)}
+.ranks i{color:var(--r);font-style:normal;font-size:12px}
+.flights{border-top:1px solid var(--ln)}
+.fl{display:grid;grid-template-columns:1.1fr 1fr 1.3fr;gap:20px;align-items:baseline;padding:20px 4px;border-bottom:1px solid var(--ln)}
+.fl h4{font:700 19px var(--se);color:var(--hi);text-transform:none}
+.fl h4 small{display:block;font:400 12px var(--sa);color:var(--m);margin-top:2px}
+.fl .who{font-size:13.5px;color:var(--r)}
+.fl p{font-size:13.5px;color:#c6bfb3}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pp{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:16px;border-radius:6px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ln)}
+.pp .pic{width:92px;height:116px;border-radius:46px 46px 4px 4px}
+.pp h4{font:700 17px var(--se);color:var(--hi)}
+.pp .line{font-size:11.5px;color:var(--r);margin-bottom:6px}
+.pp p{font-size:13px;color:#c6bfb3;line-height:1.6}
+.knights{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.kn{padding:16px 0;border-bottom:1px solid var(--ln)}
+.kn h4{font:700 16px var(--se);color:var(--hi)}
+.kn h4 span{font:400 12px var(--sa);color:var(--r);margin-left:8px}
+.kn p{font-size:13px;color:#c6bfb3;margin-top:2px}
+.kn q{display:block;font:400 13px var(--se);color:var(--m);margin-top:4px;quotes:"“" "”"}
+
+/* almanac (parchment) */
+.almanac{background:var(--parch);color:#3b2a20;padding:100px 0 90px;margin-top:80px;position:relative}
+.almanac:before,.almanac:after{content:"";position:absolute;left:0;right:0;height:22px;background:radial-gradient(circle at 11px 11px,var(--wine) 4px,#0000 4.5px) 0 0/22px 22px repeat-x,linear-gradient(var(--wine),var(--wine)) 0 20px/100% 2px no-repeat}
+.almanac:before{top:16px}.almanac:after{bottom:16px;transform:scaleY(-1)}
+.almanac .sec-head .kick{color:var(--wine)}
+.almanac .sec-head h2{color:var(--r2)}
+.almanac .sec-head p{color:#6a5546}
+.alm-frame{position:relative;border:2px solid var(--wine);padding:10px;border-radius:4px}
+.alm-in{border:1px solid #7a1f1a66;padding:8px 26px 18px;background:#f6ebd5}
+.mo{display:grid;grid-template-columns:120px 130px 1fr;gap:18px;padding:16px 0;border-bottom:1px dashed #7a1f1a44;align-items:baseline}
+.mo:last-child{border-bottom:0}
+.mo .when{font-size:12px;color:#8a6b55}
+.mo h4{font:700 18px var(--se);color:var(--wine)}
+.mo p{font-size:13.5px;color:#4a3729}
+.mo.night h4{color:#2e2350}
+.mo.night .when:before{content:"✦ ";color:#2e2350}
+.season{font-family:var(--bl);font-size:22px;color:var(--r2);padding:22px 0 4px;border-bottom:1px solid var(--wine)}
+
+/* characters */
+.chars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ch{position:relative;display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ln);transition:transform .3s,box-shadow .3s}
+.ch:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--r)}
+.ch .pic{aspect-ratio:4/3}
+.ch .body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+.ch .en{font-family:var(--bl);font-size:15px;color:var(--m)}
+.ch h4{font:700 24px var(--se);color:var(--hi);margin:0 0 6px}
+.ch .one{font:400 14.5px/1.6 var(--se);color:var(--r);margin-bottom:10px}
+.ch p{font-size:13px;color:#c6bfb3;flex:1}
+.ch .go{margin-top:16px;font-size:13px;color:var(--hi);display:flex;align-items:center;gap:8px}
+.ch .go:after{content:"→";color:var(--r);transition:transform .2s}
+.ch:hover .go:after{transform:translateX(4px)}
+.ch.soon{opacity:.6;pointer-events:none}
+.ch.soon .go{color:var(--m)}
+.ch.soon .go:after{content:""}
+
+/* persona */
+.persona{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.form{padding:24px 26px;border-radius:6px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--ln);font:400 14px/2 var(--se)}
+.form div{border-bottom:1px dashed var(--ln);color:var(--hi)}
+.form div span{color:var(--m);font-family:var(--sa);font-size:12.5px;margin-left:6px}
+
+footer{margin-top:110px;padding:60px 0 50px;border-top:1px solid var(--ln);text-align:center}
+footer .bl{font-size:54px;color:var(--r);line-height:1}
+footer p{font-size:12px;color:var(--m);margin-top:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .menu{display:none;position:absolute;top:58px;right:0;left:0;flex-direction:column;gap:0;background:#1b1a19f5;border-bottom:1px solid var(--ln)}
+  .menu.open{display:flex}
+  .menu a{padding:12px 24px;border-top:1px solid var(--ln)}
+  .menu-btn{display:block}
+  .kingdom,.skoll,.persona{grid-template-columns:1fr}
+  .map{aspect-ratio:1/1}
+  .tree{grid-template-columns:1fr}
+  .elems{grid-template-columns:repeat(3,1fr)}
+  .dragons,.people,.chars{grid-template-columns:1fr 1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .stage:nth-child(2){border-right:0}
+  .notes{grid-template-columns:1fr}
+  .knights{grid-template-columns:1fr}
+  .fl{grid-template-columns:1fr;gap:4px}
+  .mo{grid-template-columns:1fr;gap:2px}
+  .hero-tags{display:none}
+  .skoll .pic{min-height:300px}
+}
+@media (max-width:560px){
+  .dragons,.people,.chars,.sub{grid-template-columns:1fr}
+  .elems{grid-template-columns:1fr 1fr}
+  .skoll .txt{padding:28px 22px}
+  section{padding-top:80px}
+}
+
+/* views & chapters */
+.view{display:none}.view.on{display:block;animation:vin .5s ease}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.view section:first-of-type{padding-top:50px}
+.ph{position:relative;text-align:center;padding:46px 24px 10px;overflow:hidden}
+.ph-big{font-family:var(--bl);color:#e2583e2e;font-size:clamp(80px,15vw,190px);line-height:.85;white-space:nowrap}
+.ph h1{position:relative;font:700 clamp(28px,4vw,40px)/1.2 var(--se);color:var(--r);margin-top:-.9em}
+.ph p{font-size:14px;color:#c6bfb3;margin-top:8px}
+.ph .back{position:absolute;left:24px;top:18px;font-size:12px;color:var(--m)}
+.ph .back:hover{color:var(--hi)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:70px;padding-top:24px;border-top:1px solid var(--ln)}
+.pn{font:700 15px var(--se);color:var(--m);transition:color .2s}.pn:hover{color:var(--r)}
+.pn.r{margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{display:flex;flex-direction:column;padding:12px 12px 18px;border:1.5px solid var(--r);background:var(--bg2);text-align:center;transition:background .25s,transform .25s}
+.tile:hover{background:#2a2321;transform:translateY(-3px)}
+.tart{width:100%;aspect-ratio:1;overflow:hidden}
+.tart svg{display:block;width:100%;height:100%;transition:transform .5s ease}
+.tile:hover .tart svg{transform:scale(1.04)}
+.tile .te{font-family:var(--bl);font-size:15px;color:var(--m);margin-top:14px}
+.tile b{font:700 19px var(--se);color:var(--hi)}
+.tile p{font-size:12px;color:#b9b1a5;line-height:1.5;margin-top:4px}
+.menu a.on{color:var(--r)}
+@media (max-width:900px){.tiles{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tiles{gap:10px}.tile{padding:8px 8px 14px}.tile p{font-size:11px}.tile b{font-size:17px}}
+
+/* roster (fanbook style) */
+.roster{margin-top:10px}
+.feat{position:relative;display:grid;grid-template-columns:1fr 1.15fr;min-height:430px;border:1px solid #4a4540;background:#151413;overflow:hidden}
+.feat:before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -1.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");opacity:.18;pointer-events:none;z-index:3;mix-blend-mode:screen}
+.feat-ghost{position:absolute;left:4%;top:4%;font-family:var(--bl);font-size:clamp(90px,14vw,170px);line-height:.8;color:#ffffff0d;white-space:nowrap;pointer-events:none}
+.feat-info{position:relative;z-index:2;padding:30px 28px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px}
+.stk{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab{display:inline-block;padding:3px 10px 2px;background:var(--r);color:#151413;font:700 15px var(--bl);transform:rotate(-2deg);box-shadow:2px 2px 0 #000}
+.lab.w{background:#e7e0d4;transform:rotate(1.5deg)}
+.lab.o{background:none;color:var(--r);box-shadow:inset 0 0 0 1.5px var(--r)}
+.feat-name{font-family:var(--bl);font-size:clamp(44px,6vw,70px);line-height:.9;color:#e7e0d4;letter-spacing:.01em;text-shadow:3px 3px 0 #e2583e55}
+.feat-ko{font:700 22px var(--se);color:var(--r);margin-top:-4px}
+.feat-box{border:1px solid #8d857a;padding:14px 16px;font-size:13px;line-height:1.7;color:#d4cdc1;background:#151413cc}
+.feat-box b{display:block;font:700 12px var(--sa);color:var(--hi);letter-spacing:.04em;margin-bottom:4px}
+.feat-box q{display:block;margin-top:8px;font:400 13.5px var(--se);color:var(--pink);quotes:"“" "”"}
+.feat-meta{display:flex;align-items:center;gap:14px;font-size:11px;color:var(--m)}
+.bar{width:120px;height:30px;background:repeating-linear-gradient(90deg,#e7e0d4 0 2px,#0000 2px 4px,#e7e0d4 4px 5px,#0000 5px 8px,#e7e0d4 8px 11px,#0000 11px 12px);border:4px solid #e7e0d4;border-bottom-width:12px;transform:rotate(-3deg)}
+.feat-pic{position:relative;z-index:1;overflow:hidden}
+.feat-pic .duo{position:absolute;inset:0}
+.feat-pic .duo img{filter:grayscale(1) contrast(1.25) brightness(.95);object-position:center 22%}
+.burst{position:absolute;z-index:2;width:150px;height:150px;left:-40px;top:24px;color:var(--r);pointer-events:none;filter:drop-shadow(2px 3px 0 #000)}
+.burst2{position:absolute;z-index:2;width:70px;right:18px;bottom:22px;color:#e7e0d4}
+.feat-big{position:absolute;z-index:2;right:10px;top:8px;font-family:var(--bl);font-size:clamp(40px,6vw,74px);color:#e7e0d4;transform:rotate(-6deg);text-shadow:3px 3px 0 #000;letter-spacing:.02em}
+.strips{display:grid;grid-template-columns:repeat(var(--cols,6),1fr);gap:6px;margin-top:10px;height:300px}
+.sp{position:relative;overflow:hidden;border:0;padding:0;cursor:pointer;background:#2a2826;transition:flex .3s}
+.sp .duo{position:absolute;inset:0;background:#2a2826}
+.sp .duo img{mix-blend-mode:normal;filter:grayscale(1) contrast(1.2) brightness(.8);object-position:center 20%}
+.sp .duo:after{background:linear-gradient(#0000 55%,#151413ee)}
+.sp .ini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--bl);font-size:64px;color:#e2583e40}
+.sp .nm{position:absolute;left:0;right:0;bottom:10px;z-index:2;text-align:center;font:700 13px var(--se);color:#e7e0d4}
+.sp .sm{position:absolute;left:0;right:0;top:8px;z-index:2;text-align:center;font:400 10px var(--sa);color:#cfc6b8}
+.sp:before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 0 0 var(--r);transition:box-shadow .2s}
+.sp:hover:before{box-shadow:inset 0 0 0 2px #e2583e88}
+.sp.on:before{box-shadow:inset 0 0 0 3px var(--r)}
+.sp.on .duo img{filter:grayscale(1) contrast(1.25) brightness(.95)}
+.sp.on .duo{background:var(--r)}
+.sp.on .duo img{mix-blend-mode:multiply}
+.feat.sw .feat-info,.feat.sw .feat-pic{animation:sw .45s ease}
+@keyframes sw{from{opacity:0;transform:translateY(6px)}}
+.grp{display:flex;align-items:center;gap:12px;margin:34px 0 4px;font-family:var(--bl);font-size:18px;color:var(--hi)}
+.grp i{flex:1;height:1px;background:var(--ln)}
+@media (max-width:900px){.feat{grid-template-columns:1fr}.feat-pic{height:340px;order:-1}.feat-info{padding:22px}.strips{grid-template-columns:repeat(4,1fr);height:auto}.sp{height:150px}}
+@media (max-width:560px){.strips{grid-template-columns:repeat(3,1fr)}.sp{height:130px}.burst{width:100px;left:-24px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="flow" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.004 0.012" numOctaves="2" seed="3"><animate attributeName="baseFrequency" dur="12s" values="0.004 0.012;0.007 0.018;0.003 0.009;0.004 0.012" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <symbol id="spark" viewBox="0 0 20 20"><path d="M10 0C10.6 6 14 9.4 20 10 14 10.6 10.6 14 10 20 9.4 14 6 10.6 0 10 6 9.4 9.4 6 10 0Z" fill="currentColor"/></symbol>
+  <symbol id="dia" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z" fill="currentColor"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 6v12M12 10l4-2M12 14l-4-2"/></svg>Nordrike</a>
+    <button class="menu-btn" onclick="document.querySelector('.menu').classList.toggle('open')">메뉴</button>
+    <div class="menu">
+      <a href="#world" data-v="world">세계</a><a href="#dragons" data-v="dragons">용</a><a href="#banners" data-v="banners">기룡</a><a href="#foe" data-v="foe">파약룡</a><a href="#order" data-v="order">기사단</a><a href="#people" data-v="people">인물</a><a href="#year" data-v="year">1년</a><a href="#characters" data-v="characters">캐릭터</a>
+    </div>
+  </div>
+</nav>
+
+<div class="view" data-view="home">
+<header class="hero">
+  <div class="hero-big top">Drageholm</div>
+  <div class="hero-frame">
+    <div class="hero-sky">
+      <div class="sky">
+        <div class="st"></div><div class="gl"></div>
+        <div class="wv"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i><div class="au"></div><div class="au b"></div><div class="base"></div></div>
+        <svg class="mt" viewBox="0 0 400 100" preserveAspectRatio="none" id="mtn"><path d="M0 70L38 52L70 61L118 34L150 50L190 41L236 22L270 44L312 38L350 55L400 46V100H0Z" fill="#1c201d"/><path d="M0 82L60 72L120 79L200 68L280 77L340 70L400 76V100H0Z" fill="#121513"/></svg>
+      </div>
+      <div class="hero-copy">
+        <span class="eyebrow">A kingdom of dragons and oaths</span>
+        <p class="se">피오르와 빙하, 자작나무 숲과 긴 겨울밤의 나라.<br>사람을 먹지 않겠다고 맹세한 용들이, 사람을 골라 함께 싸운다.</p>
+        <a class="btn" href="#characters">캐릭터 만나기 →</a> <a class="btn ghost" href="#world">세계 둘러보기</a>
+      </div>
+      <div class="hero-tags"><span>Fjords &amp; Glaciers</span><span>Oathkeepers</span><span>The Polar Night</span></div>
+    </div>
+  </div>
+  <div class="hero-big bot" style="position:relative;margin-top:-.55em">Nordrike</div>
+</header>
+<section class="cats" style="padding-top:70px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="kick">Chapters</span><h2>무엇이 궁금하세요</h2></div>
+    <div class="tiles">
+      <a class="tile rv" href="#world"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.6)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(160 34) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(120 52) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M14 128L52 70L74 98L102 56L132 96L150 78L186 128Z" fill="#7a1f1a"/>
+<path d="M52 70L44 82L52 78L58 86ZM102 56L92 72L102 66L110 76ZM150 78L144 88L152 84Z" fill="#f0e2c6"/>
+<rect x="14" y="128" width="172" height="58" fill="#2f4a44"/>
+<path d="M28 140h30M80 146h44M140 138h30M40 170h34M110 176h40" stroke="#f0e2c6" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<path d="M66 162Q100 178 134 162L128 154H72Z" fill="#2a1d18"/><path d="M134 162Q142 150 136 142" stroke="#2a1d18" stroke-width="4" fill="none"/><path d="M66 162Q58 150 64 142" stroke="#2a1d18" stroke-width="4" fill="none"/>
+<path d="M100 112V154" stroke="#2a1d18" stroke-width="3"/><path d="M84 116H116L112 146H88Z" fill="#e2583e"/><path d="M92 116V146M100 116V146M108 116V146" stroke="#7a1f1a" stroke-width="2.5"/>
+<circle cx="74" cy="158" r="3" fill="#c99a3a"/><circle cx="86" cy="160" r="3" fill="#c99a3a"/><circle cx="114" cy="160" r="3" fill="#c99a3a"/><circle cx="126" cy="158" r="3" fill="#c99a3a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">World</span><b>세계</b><p>왕국과 첫 맹세, 여섯 속성과 서식지</p></a>
+      <a class="tile rv" href="#dragons"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(34 36) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 150) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(150 40) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(48 160) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M58 160C30 140 40 104 74 104S126 112 132 86 104 46 80 58" fill="none" stroke="#7a1f1a" stroke-width="20" stroke-linecap="round"/>
+<path d="M58 160C30 140 40 104 74 104S126 112 132 86 104 46 80 58" fill="none" stroke="#e2583e" stroke-width="7" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M58 160C70 170 92 172 110 166" fill="none" stroke="#7a1f1a" stroke-width="12" stroke-linecap="round"/><path d="M110 166L128 158L120 172Z" fill="#7a1f1a"/>
+<path d="M80 58L60 50L66 62L52 66L72 72Z" fill="#7a1f1a"/><path d="M66 50L56 34M72 52L70 36" stroke="#2a1d18" stroke-width="3" stroke-linecap="round"/><circle cx="68" cy="60" r="2.5" fill="#f0e2c6"/>
+<path d="M100 104L120 78L126 100L146 86L140 112Z" fill="#2a1d18" opacity=".9"/><path d="M106 102L120 84M118 104L136 92" stroke="#e2583e" stroke-width="1.5"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">Dragons</span><b>용</b><p>서약룡과 파약룡, 기룡과 일반 용, 성장 단계</p></a>
+      <a class="tile rv" href="#banners"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(160 40) scale(0.55)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(40 150) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M64 30V184" stroke="#2a1d18" stroke-width="5" stroke-linecap="round"/><circle cx="64" cy="26" r="6" fill="#c99a3a"/>
+<path d="M67 36H160L140 66L160 96H67Z" fill="#e2583e"/><path d="M67 36H160L140 66L160 96H67" fill="none" stroke="#7a1f1a" stroke-width="3"/>
+<path d="M98 46V86M98 46L114 56L98 66L114 76L98 86" stroke="#f0e2c6" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<circle cx="96" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛞ</text><circle cx="126" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛁ</text><circle cx="156" cy="124" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="129" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛚ</text><circle cx="96" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="96" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚲ</text><circle cx="126" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="126" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᚦ</text><circle cx="156" cy="156" r="12" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="2"/><text x="156" y="161" font-size="14" text-anchor="middle" fill="#7a1f1a" font-family="serif">ᛒ</text><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">Banners</span><b>기룡</b><p>속성마다 하나뿐인 여섯 용</p></a>
+      <a class="tile rv" href="#foe"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#24263c"/><circle cx="146" cy="56" r="24" fill="#f0e2c6"/><circle cx="154" cy="50" r="22" fill="#24263c"/>
+<path transform="translate(40 40) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(70 26) scale(0.3)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(170 110) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/>
+<path d="M14 14H186V30L176 44L168 30L158 50L148 30L138 40L128 30L116 52L104 30L94 42L84 30L72 48L62 30L52 40L42 30L30 46L22 30L14 38Z" fill="#f0e2c6" opacity=".85"/>
+<path d="M30 186L46 128L38 110L62 116L76 92L84 112L104 104L116 120L156 126L172 140L150 146L162 160L130 154L110 186Z" fill="#111015"/>
+<path d="M62 116L56 96L70 106M84 112L86 90L96 106M104 104L112 86L114 112" fill="#111015" stroke="#111015" stroke-width="3" stroke-linejoin="round"/>
+<path d="M130 136L144 138" stroke="#cfe7ef" stroke-width="3" stroke-linecap="round"/><circle cx="140" cy="137" r="5" fill="none" stroke="#cfe7ef" stroke-width="1" opacity=".5"/>
+<path d="M150 146L156 152M140 148L144 156M130 150L132 158" stroke="#f0e2c6" stroke-width="2"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">The Foe</span><b>파약룡</b><p>아스케비다의 우두머리, 스쾰</p></a>
+      <a class="tile rv" href="#order"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(164 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(100 24) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<path d="M46 170L154 50M154 170L46 50" stroke="#2a1d18" stroke-width="6" stroke-linecap="round"/><path d="M40 176L52 164M160 176L148 164" stroke="#c99a3a" stroke-width="10" stroke-linecap="round"/><path d="M42 160L60 178M158 160L140 178" stroke="#c99a3a" stroke-width="5" stroke-linecap="round"/>
+<path d="M100 50L144 64V104C144 136 124 156 100 168C76 156 56 136 56 104V64Z" fill="#e2583e" stroke="#7a1f1a" stroke-width="4"/>
+<path d="M100 66L144 64V104C144 136 124 156 100 168Z" fill="#7a1f1a" opacity=".25"/>
+<path transform="translate(100 106) scale(2.0)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">The Order</span><b>기사단</b><p>맹약, 계급, 일곱 편대</p></a>
+      <a class="tile rv" href="#people"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(36 44) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(166 52) scale(0.45)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/>
+<path d="M64 74L72 40L88 62L100 32L112 62L128 40L136 74Z" fill="#c99a3a" stroke="#2a1d18" stroke-width="2.5" stroke-linejoin="round"/><rect x="62" y="74" width="76" height="12" fill="#c99a3a" stroke="#2a1d18" stroke-width="2.5"/>
+<circle cx="80" cy="80" r="3" fill="#e2583e"/><circle cx="100" cy="80" r="3" fill="#2f4a44"/><circle cx="120" cy="80" r="3" fill="#e2583e"/>
+<ellipse cx="100" cy="150" rx="46" ry="26" fill="#7a1f1a"/><path d="M60 156C50 170 70 180 90 172" fill="none" stroke="#7a1f1a" stroke-width="10" stroke-linecap="round"/>
+<circle cx="132" cy="132" r="17" fill="#7a1f1a"/><path d="M126 118L122 104M138 118L142 104" stroke="#2a1d18" stroke-width="3" stroke-linecap="round"/>
+<path d="M128 132q4-4 8 0" stroke="#f0e2c6" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M120 140q12 6 22 0" stroke="#2a1d18" stroke-width="2" fill="none"/>
+<path d="M76 140L90 124L96 142Z" fill="#e2583e"/><path d="M82 150q18 8 36 0" stroke="#e2583e" stroke-width="2" fill="none" stroke-dasharray="4 3"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">Folk</span><b>인물</b><p>왕과 단장, 기사들, 그리고 용사의 막내</p></a>
+      <a class="tile rv" href="#year"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><circle cx="100" cy="100" r="62" fill="#e6d3ae" stroke="#7a1f1a" stroke-width="3"/>
+<path d="M100 38A62 62 0 0 1 100 162Z" fill="#24263c"/>
+<circle cx="74" cy="100" r="20" fill="#e2583e"/><path d="M74 100L67.9 133.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L55.7 128.6" stroke="#e2583e" stroke-width="3"/><path d="M74 100L46.2 119.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L40.8 107.5" stroke="#e2583e" stroke-width="3"/><path d="M74 100L40.5 94.3" stroke="#e2583e" stroke-width="3"/><path d="M74 100L45.2 82.0" stroke="#e2583e" stroke-width="3"/><path d="M74 100L54.2 72.4" stroke="#e2583e" stroke-width="3"/><path d="M74 100L66.2 66.9" stroke="#e2583e" stroke-width="3"/><path d="M74 100L79.3 66.4" stroke="#e2583e" stroke-width="3"/>
+<circle cx="74" cy="100" r="13" fill="#c99a3a"/>
+<circle cx="126" cy="100" r="20" fill="#f0e2c6"/><circle cx="134" cy="94" r="18" fill="#24263c"/>
+<path transform="translate(116 64) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(142 134) scale(0.35)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/><path transform="translate(150 74) scale(0.25)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#f0e2c6"/>
+<circle cx="100" cy="100" r="62" fill="none" stroke="#7a1f1a" stroke-width="3" stroke-dasharray="2 8"/>
+<path transform="translate(30 30) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 170) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(170 30) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><path transform="translate(30 170) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">Almanac</span><b>1년</b><p>극야에서 백야까지, 노르드리케의 연중행사</p></a>
+      <a class="tile rv" href="#characters"><div class="tart"><svg aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="200" fill="#f0e2c6"/><path transform="translate(40 40) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><path transform="translate(162 46) scale(0.4)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#7a1f1a"/>
+<rect x="38" y="70" width="124" height="88" fill="#e2583e" stroke="#7a1f1a" stroke-width="3"/>
+<path d="M52 60H148V128H52Z" fill="#f0e2c6" stroke="#7a1f1a" stroke-width="2"/><path d="M62 76H138M62 88H130M62 100H120" stroke="#7a1f1a" stroke-width="2" opacity=".6"/>
+<path d="M38 70L100 120L162 70V158H38Z" fill="#e2583e" stroke="#7a1f1a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M38 158L88 112M162 158L112 112" stroke="#7a1f1a" stroke-width="2"/>
+<circle cx="100" cy="122" r="16" fill="#7a1f1a"/><circle cx="100" cy="122" r="11" fill="none" stroke="#e2583e" stroke-width="1.5"/><path d="M95 116V128M95 116L104 121L95 126" stroke="#f0e2c6" stroke-width="2" fill="none"/>
+<path transform="translate(100 176) scale(0.5)" d="M0-10C.6-4 4-.6 10 0 4 .6.6 4 0 10-.6 4-4 .6-10 0-4-.6-.6-4 0-10Z" fill="#e2583e"/><rect x="7" y="7" width="186" height="186" fill="none" stroke="#7a1f1a" stroke-width="3"/><rect x="13" y="13" width="174" height="174" fill="none" stroke="#7a1f1a" stroke-width="1"/><path d="M13 8L18 13L13 18L8 13Z" fill="#7a1f1a"/><path d="M187 8L192 13L187 18L182 13Z" fill="#7a1f1a"/><path d="M13 182L18 187L13 192L8 187Z" fill="#7a1f1a"/><path d="M187 182L192 187L187 192L182 187Z" fill="#7a1f1a"/></svg></div><span class="te">Meet them</span><b>캐릭터</b><p>유니챗에서 만날 수 있는 용들과 페르소나 안내</p></a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" data-view="world">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">World</div><h1>세계</h1><p>왕국과 첫 맹세, 여섯 속성과 서식지</p></div>
+<section>
+  <div class="wrap">
+    <div class="kingdom">
+      <div class="map duo arch rv"><img src="https://univers.land/@user-01d89192/지도.png" alt="노르드리케 지도" loading="lazy"></div>
+      <div class="prose rv">
+        <span class="bl" style="font-size:20px;color:var(--hi)">The Northern Kingdom</span>
+        <h2 class="se" style="font-size:30px;color:var(--r);line-height:1.35;margin:4px 0 20px">북쪽의 왕국</h2>
+        <p>롱십과 목조 장원, 룬석이 있는 중세 북유럽 왕국. 겨울은 길고 어둡고, 여름밤은 하얗다.</p>
+        <h3>수도 드라게홀름</h3>
+        <ul>
+          <li>남쪽의 수도. 왕궁과 용기사단 본부, <b>용사(龍舍)</b>, 롱십과 고깃배가 드나드는 항구가 있다.</li>
+          <li>용사는 어린 용과 종자들이 함께 사는 커다란 목조 기숙사다. 다락방과 새끼 방, 긴 화로가 있는 공동 홀, 손님 둥지까지.</li>
+        </ul>
+        <h3>왕</h3>
+        <ul>
+          <li>하콘 가문의 23대 왕 <b>에이나르 2세</b>. 극광룡 스발린의 기사다.</li>
+        </ul>
+        <h3>동쪽의 위협</h3>
+        <ul>
+          <li>동쪽 산맥 <b>드라게뤼겐</b> 너머, 잿빛 황야 <b>아스케비다</b>에 파약룡이 산다.</li>
+          <li>해가 뜨지 않는 극야에 습격이 가장 잦다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="oath wrap rv">
+  <div class="orn" style="max-width:520px;margin:0 auto 34px"><i></i><svg width="16" height="16"><use href="#spark"/></svg><i></i></div>
+  <span class="bl" style="font-size:18px;color:var(--m)">The First Oath</span>
+  <q>말하는 자를 먹지 않는다.</q>
+  <p>세상이 처음 생겼을 때 모든 용은 하늘에 이렇게 맹세했고, 그 증표로 저마다 룬을 받았다. 맹세를 지킨 용이 서약룡, 깨고 사람을 먹기 시작한 용이 파약룡이다. 파약룡의 룬은 그 순간 뒤집혔다.</p>
+</div>
+<section style="padding-top:90px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Runes &amp; Realms</span>
+      <h2>속성과 서식지</h2>
+      <p>성격은 속성을 닮는 편이다. 하지만 어디까지나 경향일 뿐.</p>
+    </div>
+    <div class="elems rv">
+      <div class="el"><div class="rune">ᛁ</div><b>서리</b><small>이사 · 얼음</small><p>크비트브레엔, 북쪽 빙하<br>차분하고 정확하다</p></div>
+      <div class="el"><div class="rune">ᚦ</div><b>폭풍</b><small>투리사즈 · 거인·가시</small><p>토르덴네세트, 서쪽 해안 절벽<br>가만있지 못한다</p></div>
+      <div class="el"><div class="rune">ᚲ</div><b>불</b><small>케나즈 · 횃불</small><p>브란뇌위아, 서쪽 바다의 화산섬<br>따뜻하고 자존심이 세다</p></div>
+      <div class="el"><div class="rune">ᛚ</div><b>바다</b><small>라구즈 · 물</small><p>스바르트피오르덴, 검은 피오르<br>느긋하고 능청스럽다</p></div>
+      <div class="el"><div class="rune">ᛒ</div><b>대지</b><small>베르카나 · 자작나무</small><p>비에르케스코겐, 자작나무 숲<br>우직하고 고집이 세다</p></div>
+      <div class="el"><div class="rune">ᛞ</div><b>극광</b><small>다가즈 · 새벽</small><p>수도 왕궁<br>조용하고 멀리 본다. 왕족만을 고른다</p></div>
+    </div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#" class="pn">← 처음으로</a><a href="#dragons" class="pn r">용 →</a></div>
+</div>
+
+<div class="view" data-view="dragons">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">Dragons</div><h1>용</h1><p>서약룡과 파약룡, 기룡과 일반 용, 성장 단계</p></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Of Dragons</span>
+      <h2>용 한눈에 보기</h2>
+      <p>핏줄은 상관없다. 처음으로 말하는 자를 먹는 순간 파약룡이 되고, 돌아갈 길은 없다.</p>
+    </div>
+    <div class="tree rv">
+      <div class="node dark">
+        <span class="en">Oathbreakers</span>
+        <h4>파약룡</h4>
+        <p>맹세를 깨고 사람을 먹은 용. 사람을 먹으면 더 빨리 자라고 더 강해지기 때문에 왕국을 끝없이 노린다. 사람의 머릿속에 말을 속삭이는 것들도 있어, 사람들은 그것을 ‘속삭이는 자’라고 부른다.</p>
+        <div class="names"><span style="color:var(--pink);box-shadow:inset 0 0 0 1px #efa98e66">스쾰</span></div>
+      </div>
+      <div class="node">
+        <span class="en">Oathkeepers</span>
+        <h4>서약룡</h4>
+        <p>맹세를 지킨 용. 건국 때부터 왕실과 함께 나라를 지켜 왔다. 그중 기사를 고른 용들이 용기사단이 된다.</p>
+        <div class="sub">
+          <div class="node">
+            <span class="en">Banner Dragons</span>
+            <h4>기룡</h4>
+            <p>서약룡 가운데 속성마다 딱 하나. 그 속성에서 가장 강하거나 이름난 용으로, 궁정에서 속성을 대표한다.</p>
+            <div class="names"><span>스발린</span><span>흐림팍시</span><span>아이기르</span><span>글로드</span><span>트루마</span><span>아스크</span></div>
+          </div>
+          <div class="node">
+            <span class="en">Kin</span>
+            <h4>일반 용</h4>
+            <p>기룡이 아닌 나머지 서약룡. 수백 마리 가운데 기사를 고른 약 일흔 마리만 드라게홀름에 산다.</p>
+            <div class="names"><span>타레</span><span>뵈르</span><span>스뇌</span><span>크비스트</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stages rv">
+      <div class="stage"><small>0 – 10세</small><b>새끼 용</b><p>짐승에 가깝다. 세 살쯤 첫 말을 옹알거리고, 아직 사람으로 변하지 못한다. 용사의 새끼 방에서 돌봄을 받는다.</p></div>
+      <div class="stage"><small>10 – 100세</small><b>어린 용</b><p>사람으로 치면 아이와 십대. 용사에서 배우고 훈련하며 제 앞가림은 스스로 한다. 30~50세쯤 인간형을 익힌다.</p></div>
+      <div class="stage"><small>100세 –</small><b>성룡</b><p>기사를 고를 수 있다. 다 자라면 롱십만 하다.</p></div>
+      <div class="stage"><small>1000세 –</small><b>늙은 용</b><p>전쟁 탓에 아주 드물다.</p></div>
+    </div>
+
+    <div class="notes rv">
+      <div><b>용은 사람과 같다</b>새끼 시절을 지난 용은 스스로 먹고 씻고 입고, 자기 방이나 둥지가 있다. 기사와 용은 탈것과 주인이 아니라 동반자다.</div>
+      <div><b>숨길 수 없는 눈</b>모든 용은 사람으로 변할 수 있지만 세로 동공과 속성의 체온은 남는다. 사람 사이에 숨은 파약룡은 용만이 알아본다.</div>
+      <div><b>나이와 모습</b>인간형 나이는 대략 용 나이 열 살에 한 살씩. 200세면 20대 후반, 600세면 50대로 보인다.</div>
+    </div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#world" class="pn">← 세계</a><a href="#banners" class="pn r">기룡 →</a></div>
+</div>
+
+<div class="view" data-view="banners">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">Banners</div><h1>기룡</h1><p>속성마다 하나뿐인 여섯 용</p></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head rv" style="position:relative;z-index:1">
+      <span class="kick">The Banner Dragons</span>
+      <h2>여섯 기룡</h2>
+    </div>
+    <div class="roster" data-roster="banners"></div>
+    </div>
+</section>
+<div class="wrap pager"><a href="#dragons" class="pn">← 용</a><a href="#foe" class="pn r">파약룡 →</a></div>
+</div>
+
+<div class="view" data-view="foe">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">The Foe</div><h1>파약룡</h1><p>아스케비다의 우두머리, 스쾰</p></div>
+<section>
+  <div class="wrap">
+    <div class="skoll rv">
+      <div class="pic duo" style="background:#7a1f1a"><img src="https://univers.land/@user-01d89192/스쾰.png" alt="스쾰" loading="lazy"></div>
+      <div class="txt">
+        <span class="kick">She who hunts the last light</span>
+        <h3>파약룡, 스쾰</h3>
+        <div class="line">ᛁ 서리 · 암컷 · 약 700세 · 아스케비다의 우두머리</div>
+        <blockquote>뒤집어도 모양이 같은 룬, 이사. 본인은 그게 재미있다고 한다.</blockquote>
+        <div class="prose"><ul>
+          <li>늑대처럼 길고 마른 거구. 녹지 않는 서리가 덮인 무광의 잿빛 검은 비늘, 들쭉날쭉한 얼음 가시 갈기, 빛이 없는 옅은 눈.</li>
+          <li><b>검은 서리.</b> 냉기가 빛을 먹는다. 횃불이 흔들리고, 모닥불이 숯으로 꺼지고, 오로라마저 흐려진다.</li>
+          <li>참을성 있고, 즐거워하고, 소름 끼치게 예의 바르다. 전쟁을 긴 사냥으로 여긴다.</li>
+          <li>200년 전 흐림팍시의 두 번째 기사를, 25년 전 전대 폭풍 기룡 엘딩과 그 기사를 죽였다.</li>
+          <li>인간 모습으로 드라게홀름에 몇 번이나 들어왔다 나갔지만, 아무도 알아채지 못했다.</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#banners" class="pn">← 기룡</a><a href="#order" class="pn r">기사단 →</a></div>
+</div>
+
+<div class="view" data-view="order">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">The Order</div><h1>기사단</h1><p>맹약, 계급, 일곱 편대</p></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">The Dragon Knights</span>
+      <h2>맹약과 용기사단</h2>
+      <p><b style="color:var(--hi)">용이 사람을 고른다.</b> 혈통도 무예도 소용없다. 왕자가 평생 종자로 남고, 어부의 딸이 기사가 되기도 한다. 용이 “내 기사”라고 정하는 순간, 기사의 몸에 그 용의 룬이 새겨진다.</p>
+    </div>
+    <div class="ranks rv">종자 <i>✦</i> 용기사 <i>✦</i> 익장 <i>✦</i> 부단장 <i>✦</i> 단장</div>
+    <div class="flights rv">
+      <div class="fl"><h4>북극성<small>Polaris</small></h4><div class="who">스발린 · 에이나르 2세</div><p>왕과 수도를 지키는 왕실 편대</p></div>
+      <div class="fl"><h4>시리우스<small>Sirius</small></h4><div class="who">흐림팍시 · 토르비에른</div><p>주력 전투 편대, 단장의 편대</p></div>
+      <div class="fl"><h4>베가<small>Vega</small></h4><div class="who">아이기르 · 마르그레테(타레)</div><p>해안과 바다 방어</p></div>
+      <div class="fl"><h4>알데바란<small>Aldebaran</small></h4><div class="who">글로드 · 하랄</div><p>최전선과 마을 방어</p></div>
+      <div class="fl"><h4>오리온<small>Orion</small></h4><div class="who">트루마 · 잉그리드</div><p>파약룡 사냥, 아스케비다 쪽 습격</p></div>
+      <div class="fl"><h4>카펠라<small>Capella</small></h4><div class="who">뵈르 · 시그룬</div><p>정찰과 전령</p></div>
+      <div class="fl"><h4>플레이아데스<small>Pleiades</small></h4><div class="who">아스크 (익장 공석)</div><p>새내기 기사·어린 용·종자의 훈련 및 예비 편대</p></div>
+    </div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#foe" class="pn">← 파약룡</a><a href="#people" class="pn r">인물 →</a></div>
+</div>
+
+<div class="view" data-view="people">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">Folk</div><h1>인물</h1><p>왕과 단장, 기사들, 항구 사람들, 그리고 용사의 막내</p></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="kick">Folk of Drageholm</span>
+      <h2>인간과… 아기.</h2>
+    </div>
+    <div class="roster" data-roster="folk"></div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#order" class="pn">← 기사단</a><a href="#year" class="pn r">1년 →</a></div>
+</div>
+
+<div class="view" data-view="year">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">Almanac</div><h1>1년</h1><p>극야에서 백야까지, 노르드리케의 연중행사</p></div>
+<section class="almanac">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kick">The Almanac</span>
+      <h2>노르드리케의 1년</h2>
+      <p>겨울은 길고 어둡고, 여름밤은 하얗다.</p>
+    </div>
+    <div class="alm-frame rv"><div class="alm-in">
+      <div class="season">Winter</div>
+      <div class="mo"><span class="when">11월 말</span><h4>마지막 해</h4><p>극야 전 마지막 해넘이. 집집마다 문 위에 자작나무 가지를 묶어 액을 막는다.</p></div>
+      <div class="mo night"><span class="when">11월 말 ~ 1월 중순</span><h4>극야</h4><p>해가 뜨지 않는 전쟁의 계절. 습격이 가장 잦고, 모든 편대가 경계를 서며 용들도 잠들지 않는다.</p></div>
+      <div class="mo night"><span class="when">동짓날 밤</span><h4>동지</h4><p>글로드가 온 나라의 마을 모닥불을 붙인다. 용사 마당에서는 흐림팍시가 전사자 명부를 몇 시간이고 외운다. 음식과 술과 노래로 어둠을 버틴다.</p></div>
+      <div class="mo"><span class="when">1월 중순</span><h4>해맞이</h4><p>첫 햇살. 모두 언덕에 올라 해를 본다. 스발린이 오로라 장막을 거두고, 기사단은 잃은 이들을 세며 숨을 돌린다.</p></div>
+      <div class="mo"><span class="when">2 ~ 3월</span><h4>늦겨울</h4><p>수리, 안장 손질, 눈밭 종자 훈련, 피오르 얼음낚시.</p></div>
+      <div class="season">Spring</div>
+      <div class="mo"><span class="when">3 ~ 4월</span><h4>탈피철</h4><p>용들이 비늘을 간다. 용사 바닥이 비늘투성이가 되고, 갑옷장이와 룬 새김꾼들이 용들에게서 사 간다. 가렵고 예민한 용들.</p></div>
+      <div class="mo"><span class="when">봄</span><h4>건국일</h4><p>용사 대문에서 하콘과 다그르의 맹세를 낭독하고, 왕이 스발린을 타고 드라게홀름 위를 난다.</p></div>
+      <div class="mo"><span class="when">늦봄</span><h4>알철</h4><p>한 해에 몇 안 되는 알을 각자의 속성으로 옮긴다. 빙하, 용암, 바다 동굴, 땅속, 왕궁 탑. 부화하면 종을 울린다.</p></div>
+      <div class="season">Summer</div>
+      <div class="mo"><span class="when">초여름</span><h4>첫 비행</h4><p>종자들이 처음으로 기사의 용 등에 타 본다. 그날 기사를 고르는 용도 있지만, 대부분은 실망한 채 돌아간다.</p></div>
+      <div class="mo"><span class="when">하지 무렵</span><h4>하지</h4><p>해가 지지 않는 백야. 춤, 바닷가 모닥불, 얼음물 수영, 트루마의 술 시합. 1년 중 가장 안전한 몇 주.</p></div>
+      <div class="mo"><span class="when">7 ~ 8월</span><h4>귀향 비행</h4><p>기사의 용들이 번갈아 서식지로 돌아가 힘을 채운다. 순찰이 따라간다.</p></div>
+      <div class="season">Autumn</div>
+      <div class="mo"><span class="when">9월</span><h4>공물 잔치</h4><p>오래된 약속대로 왕실이 서약룡들에게 소와 양을 바친다. 수도 사람들이 다 같이 용사 마당에서 먹는다.</p></div>
+      <div class="mo"><span class="when">10월</span><h4>성벽 점검</h4><p>성벽과 봉화탑, 망루를 점검한다. 필요한 곳엔 아스크가 새 돌벽을 세운다. 종자들의 겨울 배치가 정해진다.</p></div>
+    </div></div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#people" class="pn">← 인물</a><a href="#characters" class="pn r">캐릭터 →</a></div>
+</div>
+
+<div class="view" data-view="characters">
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">Meet them</div><h1>캐릭터</h1><p>유니챗에서 만날 수 있는 용들과 페르소나 안내</p></div>
+<section>
+  <div class="wrap">
+    <div class="sec-head rv" style="position:relative;z-index:1">
+      <span class="kick">Characters</span>
+      <h2>노르드리케의 캐릭터</h2>
+      <p>유니챗에서 대화할 수 있어요. 같은 세계, 같은 1년을 공유합니다.</p>
+    </div>
+    <div class="chars">
+      <a class="ch rv" href="https://www.univers.chat/character/72421d6b-8ade-4f32-b47b-5652101c225d" target="_blank" rel="noopener">
+        <div class="pic duo"><img src="https://univers.land/@user-01d89192/아스크.png" alt="아스크" loading="lazy"></div>
+        <div class="body"><span class="en">Askr</span><h4>아스크</h4><div class="one">다시는 기사를 고르지 않겠다고 한 대지의 용</div>
+          <p>용사의 주인. 다정하고, 잔소리마다 농담을 붙이고, 걱정은 끝까지 걱정이라고 부르지 않는다. 밤 숲에 혼자 들어가면 사람이 달라진다.</p>
+          <span class="go">대화하러 가기</span></div></a>
+      <a class="ch rv" href="https://www.univers.chat/character/e070794a-39b0-4b0f-a72e-0fc03321ee95" target="_blank" rel="noopener">
+        <div class="pic duo"><img src="https://univers.land/@user-01d89192/아이기르.png" alt="아이기르" loading="lazy"></div>
+        <div class="body"><span class="en">Ægir</span><h4>아이기르</h4><div class="one">기사들의 이름을 선수상에 새긴 바다의 용</div>
+          <p>항구의 늙은 뱃사람. 무표정으로 터무니없는 말을 하고, 뭐든 내기를 걸고, 애쓰는 사람을 구경하다 한 박자 늦게 손을 내민다.</p>
+          <span class="go">대화하러 가기</span></div></a>
+      <div class="ch soon rv">
+        <div class="pic duo"><img src="https://univers.land/@user-01d89192/트루마-1.png" alt="트루마" loading="lazy"></div>
+        <div class="body"><span class="en">Þruma</span><h4>트루마</h4><div class="one">웃으면서 싸우는 폭풍의 용</div>
+          <p>준비 중이에요.</p>
+          <span class="go">Coming soon</span></div></div>
+    </div>
+  </div>
+</section>
+<section style="padding-top:80px">
+  <div class="wrap">
+    <div class="persona">
+      <div class="rv">
+        <div class="sec-head" style="text-align:left;margin-bottom:18px"><span class="kick">Your Place</span><h2>당신은 누구인가요</h2></div>
+        <div class="prose"><p>누구든 될 수 있습니다. 신분, 소속, 성별, 캐릭터와의 관계를 페르소나에 적어 주세요. 적지 않으면 그 캐릭터가 있는 곳에 처음 온 사람으로 시작합니다.</p>
+        <h3>이런 사람도 될 수 있어요</h3>
+        <ul>
+          <li>몇 년째 아무 용에게도 선택받지 못한 종자</li>
+          <li>다른 용의 기사 (이 경우 그 캐릭터와의 맹약은 일어나지 않아요)</li>
+          <li>왕세자나 공주, 귀족 집안의 자제</li>
+          <li>용사나 항구에서 일하는 마을 사람</li>
+          <li>아주 드물게 태어나는 반룡(혼혈)</li>
+          <li>다른 속성의 서약룡 (속성과 서식지만 맞추면 나머지는 자유)</li>
+        </ul></div>
+      </div>
+      <div class="form rv">
+        <span class="bl" style="font-size:18px;color:var(--r)">Persona</span>
+        <div>이름 :</div>
+        <div>신분과 소속 :</div>
+        <div>외관 :</div>
+        <div>성격 :</div>
+        <div>캐릭터 또는 NPC들과의 관계 :<span>(공란 가능)</span></div>
+        <div>특이사항 :</div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="wrap pager"><a href="#year" class="pn">← 1년</a><a href="#" class="pn r">처음으로 →</a></div>
+</div>
+
+<footer>
+  <div class="bl">Nordrike</div>
+  <p>노르드리케 · 용과 맹세의 북쪽 왕국 · by 새벽이</p>
+</footer>
+
+<script>
+
+var BURST='<svg viewBox="0 0 100 100"><path d="M50 0L57 36 86 14 64 43 100 50 64 57 86 86 57 64 50 100 43 64 14 86 36 57 0 50 36 43 14 14 43 36Z" fill="currentColor"/></svg>';
+var IMG='https://univers.land/@user-01d89192/';
+var ROSTERS={
+banners:[{grp:'The Banner Dragons'},
+ {en:'Svalinn',ko:'스발린',img:'스발린.png',tags:['ᛞ 극광','북극성 편대'],age:'수컷 · 약 900세',role:'왕의 용',d:'가장 오래 산 서약룡. 검은 비늘에 기름 막처럼 번지는 오로라빛. 가끔 앞날이 보이는데, 정작 그 얘기를 묻는 건 싫어한다. 질문이 끝나기도 전에 대답부터 하고 미안해한다.',ex:'에이나르 2세와 매일 저녁 보드게임을 두고, 매번 이긴다.'},
+ {en:'Hrímfaxi',ko:'흐림팍시',img:'흐림팍시-1.png',tags:['ᛁ 서리','시리우스 편대'],age:'암컷 · 약 600세',role:'기사단장의 용',d:'현역 중 가장 나이가 많다. 짧고 차가운 반말, 잔소리는 묻지 않아도 한다. 동짓날 밤이면 전사자 명부의 이름을 하나도 빠짐없이 외운다.'},
+ {en:'Ægir',ko:'아이기르',img:'아이기르.png',tags:['ᛚ 바다','베가 편대'],age:'수컷 · 약 700세',role:'항구의 늙은 뱃사람',d:'항구 선술집의 단골. 턱으로 뭐든 잡을 수 있으면서 굳이 낚싯줄을 드리운다. 질문에 질문으로 답하고, 배 장식 조각상에게 말을 건다. 뭐든 내기를 건다.',q:'내기할래? 마른 생선 두 마리.',bot:'e070794a-39b0-4b0f-a72e-0fc03321ee95'},
+ {en:'Glóð',ko:'글로드',img:'글로드-1.png',tags:['ᚲ 불','알데바란 편대'],age:'암컷 · 약 350세',role:'백성들의 용',d:'백성들이 제일 좋아하는 용. 겨울마다 마을 모닥불을 붙이고, 만나는 사람마다 밥은 먹었냐고 묻는다. 흐림팍시와는 수백 년째 티격태격.',q:'밥은 먹었어?'},
+ {en:'Þruma',ko:'트루마',img:'트루마-1.png',tags:['ᚦ 폭풍','오리온 편대'],age:'수컷 · 약 250세',role:'사냥꾼',d:'파약룡을 가장 많이 사냥한 용. 날개에 사냥한 수만큼 룬을 새겼다. 시끄럽고 솔직하고, 회의는 날면서 하자고 한다. 25년 전, 전대 폭풍 기룡 엘딩의 깃발을 이어받았다.',q:'비 온다! 꼬맹이, 나가자!'},
+ {en:'Askr',ko:'아스크',img:'아스크.png',tags:['ᛒ 대지','플레이아데스 편대'],age:'수컷 · 약 200세',role:'용사의 주인',d:'맨발로 다니며 새끼들을 돌보고, 어린 용과 종자들을 가르친다. 4년 전 기사를 잃은 뒤로 아무도 고르지 않았다. 익장 자리가 빈 편대를 혼자 맡고 있다.',q:'거기 서 있으면 발 얼어. 들어와.',bot:'72421d6b-8ade-4f32-b47b-5652101c225d'}],
+folk:[{grp:'The Crown & the Order'},
+ {en:'Einar II',ko:'에이나르 2세',img:'img_7542.png',tags:['국왕','스발린의 기사'],age:'54세',role:'하콘 가문의 23대 왕',d:'왕관보다 늑대털 망토를 좋아한다. 새벽마다 몰래 혼자 낚시를 나가고, 호위들은 모르는 척 따라간다. 스발린과 매일 저녁 보드게임을 두고 매번 진다.'},
+ {en:'Torbjørn',ko:'토르비에른 할보르손',img:'img_7544.png',tags:['용기사단장','흐림팍시의 기사'],age:'49세',role:'양치기의 아들',d:'크비트브레엔 기슭 양치기의 아들이라 귀족들이 뒤에서 수군댄다. 목소리가 크고 호탕하며, 종자들 이름을 전부 외운다. 트루마에게 팔씨름도 술 시합도 진다.',q:'밥 먹었나? 안 먹었으면 줄 서! 단장도 서는 줄이다!'},
+ {en:'Margrete',ko:'마르그레테 올스다테르',tags:['베가 편대 익장','바다룡 타레의 기사'],age:'58세',role:'항구 관리인의 딸',d:'회색 땋은 머리, 타르 묻은 손, 뱃고동 같은 목소리. 어부들과 흥정하고 귀족은 믿지 않는다. 아이기르의 오랜 동료이고, 타레와는 노부부처럼 투닥거린다.',q:'배가 먼저고 사람 체면은 그다음이네.'},
+ {en:'Harald',ko:'하랄 브렌네',tags:['알데바란 편대 익장','글로드의 기사'],age:'40세',role:'대장장이 출신',d:'화상 흉터가 있는 팔뚝에 민머리, 덩치 큰 순둥이. 글로드가 시키는 대로 다 한다.',q:'용님이 드시라면 드세요. 저도 그렇게 살아요.'},
+ {en:'Ingrid',ko:'잉그리드 스톰스다테르',tags:['오리온 편대 익장','트루마의 기사'],age:'27세',role:'전대 폭풍 기룡 기사의 딸',d:'트루마 손에 자랐고, 지금은 웬수 같은 아빠처럼 그를 챙긴다. 자기 용만큼 무모하다. 끝이 그을린 짧은 머리, 손가락 두 개가 없다.',q:'계획? 떨어지면서 짜면 돼.'},
+ {en:'Sigrun',ko:'시그룬 에이릭스도티르',tags:['카펠라 편대 익장','폭풍룡 뵈르의 기사'],age:'31세',role:'정찰과 전령',d:'조용하고 눈이 밝다. 피오르 지형을 전부 머릿속에 그려 둔다. 뵈르는 기사단에서 가장 빨리 나는 용이자 가장 소문을 잘 퍼뜨리는 용이다.'},
+ {en:'Arne',ko:'아르네 솔베르그',tags:['플레이아데스 편대','서리룡 스뇌의 기사'],age:'19세',role:'가장 최근에 선택받은 기사',d:'지난여름 어린 서리룡 스뇌에게 선택받았다. 둘이 아직 남매처럼 싸운다. 덜렁대지만 성실하고, 토르비에른을 우러러본다.'},
+ {grp:'Harbor & Hall'},
+ {en:'Sigri',ko:'시그리',tags:['드라게홀름 항구','그물 깁는 노파'],age:'노파',role:'부두 끝 상자의 주인',d:'아이기르를 게으름뱅이라고 부르며 바늘로 찌른다. 그와 내기를 제일 많이 했고, 진 적도 제일 많다.',q:'또 안 당기나, 이 게으름뱅이야.'},
+ {en:'Kvist',ko:'크비스트',img:'크비스트.png',tags:['대지','용사의 막내'],age:'수컷 · 3세',role:'새끼 용',d:'안장 끈을 씹고, 장화를 훔쳐 약초밭에 묻고, 아스크의 맨발 위에서 잔다. 아는 말은 “아스크”, “밥”, “싫어”, “내 거”.',q:'내 거.'}]
+};
+function esc(t){return String(t||'')}
+function pic(p,cls){return p.img?'<div class="duo'+(cls||'')+'"><img src="'+IMG+p.img+'" alt="'+p.ko+'" onerror="this.parentNode.classList.add(\'noimg\')"></div>':'<div class="duo noimg'+(cls||'')+'"></div>'}
+function feat(p){
+  return '<div class="feat-ghost">'+p.en+'</div>'+
+  '<div class="feat-info"><div class="stk">'+p.tags.map(function(t,i){return '<span class="lab'+(i?' w':'')+'">'+t+'</span>'}).join('')+'</div>'+
+  '<div><div class="feat-name">'+p.en+'</div><div class="feat-ko">'+p.ko+'</div></div>'+
+  '<div class="feat-box"><b>'+p.age+' · '+p.role+'</b>'+p.d+(p.ex?'<br>'+p.ex:'')+(p.q?'<q>'+p.q+'</q>':'')+'</div>'+
+  '<div class="feat-meta"><span class="bar"></span><span>Nordrike · Drageholm</span>'+(p.bot?'<a class="lab o" href="https://www.univers.chat/character/'+p.bot+'" target="_blank" rel="noopener">대화하기 →</a>':'')+'</div></div>'+
+  '<div class="feat-pic">'+pic(p)+(p.img?'':'<div class="sp-ini" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--bl);font-size:160px;color:#e2583e30">'+p.en.charAt(0)+'</div>')+'<div class="burst">'+BURST+'</div><div class="burst2">'+BURST+'</div><div class="feat-big">'+p.en+'</div></div>';
+}
+document.querySelectorAll('.roster').forEach(function(box){
+  var list=ROSTERS[box.dataset.roster],people=list.filter(function(x){return !x.grp});
+  var html='<div class="feat">'+feat(people[0])+'</div>',strip='';
+  list.forEach(function(p){
+    if(p.grp){strip+=(strip?'</div>':'')+'<div class="grp">'+p.grp+'<i></i></div><div class="strips">';return}
+    var k=people.indexOf(p);
+    strip+='<button class="sp'+(k===0?' on':'')+'" data-k="'+k+'">'+pic(p)+(p.img?'':'<span class="ini">'+p.en.charAt(0)+'</span>')+'<span class="sm">'+p.tags[0]+'</span><span class="nm">'+p.ko.split(' ')[0]+'</span></button>';
+  });
+  box.innerHTML=html+strip+'</div>';
+  var mx=0;box.querySelectorAll('.strips').forEach(function(g){mx=Math.max(mx,g.children.length)});
+  box.style.setProperty('--cols',mx);
+  var f=box.querySelector('.feat');
+  box.querySelectorAll('.sp').forEach(function(b){b.addEventListener('click',function(){
+    box.querySelectorAll('.sp').forEach(function(x){x.classList.toggle('on',x===b)});
+    f.classList.remove('sw');void f.offsetWidth;f.innerHTML=feat(people[+b.dataset.k]);f.classList.add('sw');
+    if(window.innerWidth<900)f.scrollIntoView({behavior:'smooth',block:'start'});
+  })});
+});
+
+document.querySelectorAll('.duo img').forEach(function(img){
+  function bad(){img.closest('.duo').classList.add('noimg')}
+  if(img.complete&&img.naturalWidth===0&&img.src)bad();
+  img.addEventListener('error',bad);
+});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+
+function show(){
+  var v=(location.hash||'#').slice(1)||'home';
+  var el=document.querySelector('.view[data-view="'+v+'"]');
+  if(!el){v='home';el=document.querySelector('.view[data-view="home"]')}
+  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x===el)});
+  document.querySelectorAll('.menu a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+  el.querySelectorAll('.rv').forEach(function(r){io.observe(r)});
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+show();
+
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.menu').classList.remove('open')})});
+</script>
+</body>
+</html>
