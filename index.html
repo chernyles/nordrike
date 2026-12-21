@@ -496,7 +496,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
         <span class="en">Oathbreakers</span>
         <h4>파약룡</h4>
         <p>맹세를 깨고 사람을 먹은 용. 사람을 먹으면 더 빨리 자라고 더 강해지기 때문에 왕국을 끝없이 노린다. 사람의 머릿속에 말을 속삭이는 것들도 있어, 사람들은 그것을 ‘속삭이는 자’라고 부른다.</p>
-        <div class="names"><span style="color:var(--pink);box-shadow:inset 0 0 0 1px #efa98e66">스쾰</span></div>
+        <div class="names"><span style="color:var(--pink);box-shadow:inset 0 0 0 1px #efa98e66">스쾰</span><span>하티</span><span>뇌크</span><span>소트</span><span>뮈르크</span></div>
       </div>
       <div class="node">
         <span class="en">Oathkeepers</span>
@@ -551,25 +551,14 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 </div>
 
 <div class="view" data-view="foe">
-<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">The Foe</div><h1>파약룡</h1><p>아스케비다의 우두머리, 스쾰</p></div>
+<div class="ph"><a href="#" class="back">← Nordrike</a><div class="ph-big">The Foe</div><h1>파약룡</h1><p>아스케비다의 우두머리 스쾰과 그 무리</p></div>
 <section>
   <div class="wrap">
-    <div class="skoll rv">
-      <div class="pic duo swap" style="background:#7a1f1a"><img src="https://i.imgur.com/ewB6of6.png" referrerpolicy="no-referrer" alt="스쾰, 인간 모습" loading="lazy"><img src="https://i.imgur.com/Wov2M1A.png" referrerpolicy="no-referrer" alt="스쾰, 용 모습" loading="lazy"></div>
-      <div class="txt">
-        <span class="kick">She who hunts the last light</span>
-        <h3>파약룡, 스쾰</h3>
-        <div class="line">ᛁ 서리 · 암컷 · 약 700세 · 아스케비다의 우두머리</div>
-        <blockquote>뒤집어도 모양이 같은 룬, 이사. 본인은 그게 재미있다고 한다.</blockquote>
-        <div class="prose"><ul>
-          <li>늑대처럼 길고 마른 거구. 녹지 않는 서리가 덮인 무광의 잿빛 검은 비늘, 들쭉날쭉한 얼음 가시 갈기, 빛이 없는 옅은 눈.</li>
-          <li><b>검은 서리.</b> 냉기가 빛을 먹는다. 횃불이 흔들리고, 모닥불이 숯으로 꺼지고, 오로라마저 흐려진다.</li>
-          <li>참을성 있고, 즐거워하고, 소름 끼치게 예의 바르다. 전쟁을 긴 사냥으로 여긴다.</li>
-          <li>200년 전 흐림팍시의 두 번째 기사를, 25년 전 전대 폭풍 기룡 엘딩과 그 기사를 죽였다.</li>
-          <li>인간 모습으로 드라게홀름에 몇 번이나 들어왔다 나갔지만, 아무도 알아채지 못했다.</li>
-        </ul></div>
-      </div>
+    <div class="sec-head rv" style="position:relative;z-index:1">
+      <span class="kick">The Oathbreakers</span>
+      <h2>아스케비다의 파약룡</h2>
     </div>
+    <div class="roster" data-roster="foe"></div>
   </div>
 </section>
 <div class="wrap pager"><a href="#banners" class="pn">← 기룡</a><a href="#order" class="pn r">기사단 →</a></div>
@@ -723,6 +712,14 @@ banners:[{grp:'The Banner Dragons'},
  {en:'Glóð',ko:'글로드',img:'https://i.imgur.com/zzKW4ZA.png',alt:'글로드-1.png',big:'https://i.imgur.com/sOpCT1Z.png',bpos:'50% 0%',tags:['ᚲ 불','알데바란 편대'],age:'암컷 · 약 350세',role:'백성들의 용',d:'백성들이 제일 좋아하는 용. 겨울마다 마을 모닥불을 붙이고, 만나는 사람마다 밥은 먹었냐고 묻는다. 흐림팍시와는 수백 년째 티격태격.',q:'밥은 먹었어?'},
  {en:'Þruma',ko:'트루마',img:'https://i.imgur.com/SbY2diw.png',alt:'트루마-1.png',big:'https://i.imgur.com/EhfP0C3.png',tags:['ᚦ 폭풍','오리온 편대'],age:'수컷 · 약 250세',role:'사냥꾼',d:'파약룡을 가장 많이 사냥한 용. 날개에 사냥한 수만큼 룬을 새겼다. 시끄럽고 솔직하고, 회의는 날면서 하자고 한다. 25년 전, 전대 폭풍 기룡 엘딩의 깃발을 이어받았다.',q:'비 온다! 꼬맹이, 나가자!'},
  {en:'Askr',ko:'아스크',img:'https://i.imgur.com/o6Oka4C.png',alt:'아스크.png',big:'https://i.imgur.com/Nb2Skww.png',tags:['ᛒ 대지','플레이아데스 편대'],age:'수컷 · 약 200세',role:'용사의 주인',d:'맨발로 다니며 새끼들을 돌보고, 어린 용과 종자들을 가르친다. 4년 전 기사를 잃은 뒤로 아무도 고르지 않았다. 익장 자리가 빈 편대를 혼자 맡고 있다.',q:'거기 서 있으면 발 얼어. 들어와.',bot:'72421d6b-8ade-4f32-b47b-5652101c225d'}],
+foe:[{grp:'Sköll\'s Pack'},
+ {en:'Sköll',ko:'스쾰',img:'https://i.imgur.com/ewB6of6.png',alt:'',big:'https://i.imgur.com/Wov2M1A.png',place:'Askevidda',tags:['ᛁ 서리','아스케비다의 우두머리'],age:'암컷 · 약 700세',role:'마지막 빛을 사냥하는 자',d:'늑대처럼 길고 마른 거구. 녹지 않는 서리가 덮인 무광의 잿빛 검은 비늘, 빛이 없는 옅은 눈. 그 냉기는 빛을 먹어서 횃불이 흔들리고 모닥불이 숯으로 꺼진다. 소름 끼치게 예의 바르고, 전쟁을 긴 사냥으로 여긴다.',ex:'200년 전 흐림팍시의 두 번째 기사를, 25년 전 전대 폭풍 기룡 엘딩과 그 기사를 죽였다.',q:'서두를 것 없소. 밤은 길고, 당신들은 늘 먼저 지치니까.'},
+ {en:'Hati',ko:'하티',img:'https://i.imgur.com/IX4TNIw.png',alt:'',big:'https://i.imgur.com/6gGwexW.png',place:'Askevidda',tags:['ᚦ 폭풍','스쾰의 부관'],age:'수컷',role:'달을 쫓는 늑대',d:'늑대처럼 마른 몸에 그을음빛 회청색 비늘. 비늘 사이로 어두운 보랏빛 번개가 튀고, 날개막은 너덜너덜 찢겨 있다. 해를 쫓는 스쾰 곁에서 달을 쫓는다.'},
+ {en:'Nøkk',ko:'뇌크',img:'https://i.imgur.com/YMeaHDR.png',alt:'',big:'https://i.imgur.com/bIrl2G4.png',place:'Askevidda',tags:['ᛚ 바다','첩자'],age:'암컷',role:'물가로 꾀어내는 자',d:'길게 구불거리는 흑녹색 몸, 따개비와 죽은 해초가 붙은 비늘, 빛 없는 우윳빛 눈. 인간 모습으로 국경을 넘나들며, 젖은 머리의 어부 여인처럼 항구에 섞여 든다.'},
+ {en:'Sót',ko:'소트',img:'https://i.imgur.com/WETlSxx.png',alt:'',big:'https://i.imgur.com/xi5KLqB.png',place:'Askevidda',tags:['ᚲ 불','그을음'],age:'수컷',role:'잿빛 황야를 태운 불',d:'금 간 숯검정 비늘 틈으로 잉걸불이 희미하게 비치는 거구. 몸에서 늘 연기가 오르고, 뿔 하나가 부러져 있다. 인간 모습은 뒤로 넘긴 검은 머리에 속을 알 수 없는 미소.'},
+ {en:'Myrkr',ko:'뮈르크',img:'https://i.imgur.com/APu2B5z.png',alt:'',big:'https://i.imgur.com/b6WZ7pO.png',place:'Askevidda',tags:['ᛒ 대지','굴 파는 자'],age:'암컷',role:'땅 밑의 공병',d:'날개 없이 낮고 무거운 몸, 땅을 파는 긴 발톱, 잿빛 돌 같은 비늘. 검게 죽은 뿌리가 몸을 감고, 말라비틀어진 뿔이 갈래져 있다.'},
+ {grp:'The Unseen'},
+ {en:'The Whisperer',ko:'속삭이는 자',short:'속삭이는 자',img:'https://i.imgur.com/IClOnhH.png',alt:'',big:'https://i.imgur.com/IClOnhH.png',place:'Unknown',tags:['? 불명','정체불명'],age:'성별 · 나이 불명',role:'본 자가 없는 용',d:'사람의 머릿속에 말을 속삭인다. 연기빛 비늘에 소리 없는 날개를 가졌다고 하지만, 제대로 본 사람은 없다. 스쾰은 그것을 겁쟁이라 경멸하면서도 누구인지는 말하지 않는다.'}],
 folk:[{grp:'The Crown & the Order'},
  {en:'Einar II',ko:'에이나르 2세',img:'https://i.imgur.com/qIc7V4y.png',alt:'img_7542.png',tags:['국왕','스발린의 기사'],age:'54세',role:'하콘 가문의 23대 왕',d:'왕관보다 늑대털 망토를 좋아한다. 새벽마다 몰래 혼자 낚시를 나가고, 호위들은 모르는 척 따라간다. 스발린과 매일 저녁 보드게임을 두고 매번 진다.'},
  {en:'Torbjørn',ko:'토르비에른 할보르손',img:'https://i.imgur.com/0RP6O39.png',alt:'img_7544.png',tags:['용기사단장','흐림팍시의 기사'],age:'49세',role:'양치기의 아들',d:'크비트브레엔 기슭 양치기의 아들이라 귀족들이 뒤에서 수군댄다. 목소리가 크고 호탕하며, 종자들 이름을 전부 외운다. 트루마에게 팔씨름도 술 시합도 진다.',q:'밥 먹었나? 안 먹었으면 줄 서! 단장도 서는 줄이다!'},
@@ -742,7 +739,7 @@ function feat(p){
   '<div class="feat-info"><div class="plaque">'+p.tags.map(function(t){return '<span>'+t+'</span>'}).join('<i>✦</i>')+'</div>'+
   '<div><div class="feat-name">'+p.en+'</div><div class="feat-ko">'+p.ko+'</div></div>'+
   '<div class="feat-box"><b>'+p.age+' · '+p.role+'</b>'+p.d+(p.ex?'<br>'+p.ex:'')+(p.q?'<q>'+p.q+'</q>':'')+'</div>'+
-  '<div class="feat-meta"><span>Nordrike · Drageholm</span>'+(p.bot?'<a class="talk" href="https://www.univers.chat/character/'+p.bot+'" target="_blank" rel="noopener">대화하기 →</a>':'')+'</div></div>'+
+  '<div class="feat-meta"><span>'+(p.place||'Nordrike · Drageholm')+'</span>'+(p.bot?'<a class="talk" href="https://www.univers.chat/character/'+p.bot+'" target="_blank" rel="noopener">대화하기 →</a>':'')+'</div></div>'+
   '<div class="feat-pic">'+pic(p,'',true)+(p.img?'':'<div class="sp-ini" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--bl);font-size:160px;color:#e2583e30">'+p.en.charAt(0)+'</div>')+'</div>';
 }
 document.querySelectorAll('.roster').forEach(function(box){
@@ -751,7 +748,7 @@ document.querySelectorAll('.roster').forEach(function(box){
   list.forEach(function(p){
     if(p.grp){strip+=(strip?'</div>':'')+'<div class="grp">'+p.grp+'<i></i></div><div class="strips">';return}
     var k=people.indexOf(p);
-    strip+='<button class="sp'+(k===0?' on':'')+'" data-k="'+k+'">'+pic(p)+(p.img?'':'<span class="ini">'+p.en.charAt(0)+'</span>')+'<span class="sm">'+p.tags[0]+'</span><span class="nm">'+p.ko.split(' ')[0]+'</span></button>';
+    strip+='<button class="sp'+(k===0?' on':'')+'" data-k="'+k+'">'+pic(p)+(p.img?'':'<span class="ini">'+p.en.charAt(0)+'</span>')+'<span class="sm">'+p.tags[0]+'</span><span class="nm">'+(p.short||p.ko.split(' ')[0])+'</span></button>';
   });
   box.innerHTML=html+strip+'</div>';
   var mx=0;box.querySelectorAll('.strips').forEach(function(g){mx=Math.max(mx,g.children.length)});
