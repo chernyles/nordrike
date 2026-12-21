@@ -381,6 +381,9 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 .skoll .pic.duo{background:#141312}
 .skoll .pic img{filter:none!important;mix-blend-mode:normal}
 .skoll .pic.duo:after{background:linear-gradient(90deg,#14131200 60%,#141312)}
+.skoll .pic.swap img{position:absolute;inset:0;object-position:center 22%;animation:skswap 14s ease-in-out infinite}
+.skoll .pic.swap img+img{animation-delay:-7s}
+@keyframes skswap{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -552,7 +555,7 @@ footer p{font-size:12px;color:var(--m);margin-top:10px}
 <section>
   <div class="wrap">
     <div class="skoll rv">
-      <div class="pic duo" style="background:#7a1f1a"><img src="https://i.imgur.com/Wov2M1A.png" referrerpolicy="no-referrer" data-alt="https://univers.land/@user-01d89192/스쾰.png" alt="스쾰" loading="lazy"></div>
+      <div class="pic duo swap" style="background:#7a1f1a"><img src="https://i.imgur.com/ewB6of6.png" referrerpolicy="no-referrer" alt="스쾰, 인간 모습" loading="lazy"><img src="https://i.imgur.com/Wov2M1A.png" referrerpolicy="no-referrer" alt="스쾰, 용 모습" loading="lazy"></div>
       <div class="txt">
         <span class="kick">She who hunts the last light</span>
         <h3>파약룡, 스쾰</h3>
